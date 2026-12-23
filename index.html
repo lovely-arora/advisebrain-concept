@@ -1,0 +1,2286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>
+  // Enable entrance/scroll animations only for visitors who haven't asked for reduced motion
+  try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion'); } catch (e) {}
+</script>
+<title>AdviseBrain Redesign Concept</title>
+<meta name="description" content="GST, ITR, company registration and ongoing compliance for Indian founders and small businesses. Expert-led, online, across 500+ locations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Review-only: alternative fonts for the design-options panel. Keep only the chosen one before launch. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== Colour themes =====
+     Default = "Trust Blue" (recommended). The others are switchable for review via the
+     floating colour picker (bottom-left). Delete the unused themes + picker before launch. */
+  :root, [data-palette="blue"]{
+    --brand-950:#081530;  --brand-900:#0C1C3D;  --brand-800:#1C3FAA;  --brand-700:#2851CC;
+    --brand-600:#3D68E6;  --brand-200:#C9D5F5;  --brand-100:#E3EAFB;  --brand-50:#F3F6FE;
+    --accent-700:#0A7A55; --accent-500:#14B885; --accent-300:#86E3C3; --accent-100:#DDF5EC;
+    --brand-rgb:28,63,170; --accent-rgb:20,184,133;
+    --cream:#F5F7FB; --line:#E2E6EE; --line-soft:#EDF0F5;
+    --text:#0C1A36; --text-2:#2D3850; --muted:#56607A;
+    --logo-b:var(--brand-700);
+  }
+  [data-palette="green"]{
+    --brand-950:#062118;  --brand-900:#0A2A1F;  --brand-800:#0F5132;  --brand-700:#13693F;
+    --brand-600:#1B8150;  --brand-200:#C4E3D1;  --brand-100:#E1F2E8;  --brand-50:#F1F9F4;
+    --accent-700:#86650E; --accent-500:#D4A72C; --accent-300:#EBCB6E; --accent-100:#FAF1D6;
+    --brand-rgb:15,81,50; --accent-rgb:212,167,44;
+    --cream:#F7F8F4; --line:#E3E6DF; --line-soft:#EEF0EA;
+    --text:#0E2418; --text-2:#2D3B32; --muted:#566158;
+    --logo-b:var(--brand-700);
+  }
+  [data-palette="indigo"]{
+    --brand-950:#0F0B2E;  --brand-900:#17124A;  --brand-800:#4338CA;  --brand-700:#4F46E5;
+    --brand-600:#6366F1;  --brand-200:#D0D3FB;  --brand-100:#E7E8FD;  --brand-50:#F4F5FF;
+    --accent-700:#0E7490; --accent-500:#22B8CF; --accent-300:#99E6F2; --accent-100:#DDF6FA;
+    --brand-rgb:67,56,202; --accent-rgb:34,184,207;
+    --cream:#F7F7FC; --line:#E5E5F0; --line-soft:#EFEFF6;
+    --text:#14122E; --text-2:#33344D; --muted:#5A5D75;
+    --logo-b:var(--brand-700);
+  }
+  [data-palette="teal"]{
+    --brand-950:#0B2022;  --brand-900:#102729;  --brand-800:#152F31;  --brand-700:#1F4547;
+    --brand-600:#2B5C5F;  --brand-200:#C9DAD8;  --brand-100:#E4EEEC;  --brand-50:#F2F7F6;
+    --accent-700:#8A6638; --accent-500:#BB9466; --accent-300:#DCC3A3; --accent-100:#F5ECDF;
+    --brand-rgb:21,47,49; --accent-rgb:187,148,102;
+    --cream:#FBF8F3; --line:#E7E2D9; --line-soft:#F0ECE5;
+    --text:#152F31; --text-2:#33413F; --muted:#55625F;
+    --logo-b:var(--accent-700);
+  }
+  [data-palette="saffron"]{
+    --brand-950:#0A1428;  --brand-900:#0F1D38;  --brand-800:#1B2F5E;  --brand-700:#24407D;
+    --brand-600:#31559E;  --brand-200:#CBD5EA;  --brand-100:#E5EAF5;  --brand-50:#F4F6FB;
+    --accent-700:#B45309; --accent-500:#F08A1C; --accent-300:#FBC47A; --accent-100:#FEF0DC;
+    --brand-rgb:27,47,94; --accent-rgb:240,138,28;
+    --cream:#F8F7F4; --line:#E4E5EA; --line-soft:#EFF0F3;
+    --text:#0F1B33; --text-2:#2F3A50; --muted:#585F70;
+    --logo-b:var(--accent-700);
+  }
+  [data-palette="graphite"]{
+    --brand-950:#09090B;  --brand-900:#111113;  --brand-800:#18181B;  --brand-700:#27272A;
+    --brand-600:#3F3F46;  --brand-200:#D4D4D8;  --brand-100:#EBEBED;  --brand-50:#F6F6F7;
+    --accent-700:#3F6212; --accent-500:#A3E635; --accent-300:#D9F99D; --accent-100:#F1FCDF;
+    --brand-rgb:24,24,27; --accent-rgb:163,230,53;
+    --cream:#F7F7F5; --line:#E5E5E3; --line-soft:#EFEFED;
+    --text:#18181B; --text-2:#3A3A40; --muted:#5F5F66;
+    --logo-b:var(--accent-700);
+  }
+  [data-palette="ocean"]{
+    --brand-950:#042F2E;  --brand-900:#083A38;  --brand-800:#0F766E;  --brand-700:#0B7D74;
+    --brand-600:#14A394;  --brand-200:#BFE8E2;  --brand-100:#DDF4F0;  --brand-50:#F0FAF8;
+    --accent-700:#C2410C; --accent-500:#FB7A5B; --accent-300:#FDBCA8; --accent-100:#FFEDE6;
+    --brand-rgb:15,118,110; --accent-rgb:251,122,91;
+    --cream:#F6FAF9; --line:#E0E8E6; --line-soft:#ECF2F0;
+    --text:#0B2B29; --text-2:#2A4442; --muted:#52615F;
+    --logo-b:var(--accent-700);
+  }
+  [data-palette="purple"]{
+    --brand-950:#1E0B3B;  --brand-900:#2A1052;  --brand-800:#5B21B6;  --brand-700:#6D28D9;
+    --brand-600:#7C3AED;  --brand-200:#DDD0FB;  --brand-100:#EEE7FE;  --brand-50:#F8F5FF;
+    --accent-700:#B45309; --accent-500:#F5B014; --accent-300:#FCD97A; --accent-100:#FEF5D6;
+    --brand-rgb:91,33,182; --accent-rgb:245,176,20;
+    --cream:#F9F8FC; --line:#E8E5F0; --line-soft:#F1EFF6;
+    --text:#1A1030; --text-2:#382F4D; --muted:#5E5872;
+    --logo-b:var(--brand-700);
+  }
+  [data-palette="burgundy"]{
+    --brand-950:#2A0812;  --brand-900:#3A0D1A;  --brand-800:#7A1631;  --brand-700:#941C3D;
+    --brand-600:#AE2A4D;  --brand-200:#F0CCD6;  --brand-100:#F9E6EB;  --brand-50:#FDF4F6;
+    --accent-700:#8A6A12; --accent-500:#C9A227; --accent-300:#E6CF7A; --accent-100:#F8F0D6;
+    --brand-rgb:122,22,49; --accent-rgb:201,162,39;
+    --cream:#FAF7F5; --line:#ECE4E3; --line-soft:#F4EFEE;
+    --text:#2A1218; --text-2:#4A3035; --muted:#6A5A5D;
+    --logo-b:var(--brand-700);
+  }
+  [data-palette="sky"]{
+    --brand-950:#082F49;  --brand-900:#0C3A5C;  --brand-800:#0369A1;  --brand-700:#0272AE;
+    --brand-600:#0EA5E9;  --brand-200:#BAE6FD;  --brand-100:#E0F2FE;  --brand-50:#F0F9FF;
+    --accent-700:#A16207; --accent-500:#FBBF24; --accent-300:#FDE68A; --accent-100:#FEF7D7;
+    --brand-rgb:3,105,161; --accent-rgb:251,191,36;
+    --cream:#F5F9FC; --line:#E1E8EF; --line-soft:#EDF2F7;
+    --text:#0B2236; --text-2:#2B4054; --muted:#546577;
+    --logo-b:var(--brand-700);
+  }
+
+  /* ===== Font options ===== */
+  :root{--font:"Plus Jakarta Sans"}
+  [data-font="inter"]{--font:"Inter"}
+  [data-font="manrope"]{--font:"Manrope"}
+  [data-font="dmsans"]{--font:"DM Sans"}
+  [data-font="poppins"]{--font:"Poppins"}
+
+  :root{
+    --bg:#FFFFFF;
+    --star:#E8A317;
+    --green:#1E8A5A;
+    --green-bg:#E6F4EC;
+    --amber:#A86A12;
+    --amber-bg:#FCF1DF;
+    --radius:14px;
+    --radius-lg:22px;
+    --shadow-sm:0 1px 2px rgba(15,23,42,.06),0 1px 1px rgba(15,23,42,.04);
+    --shadow-md:0 10px 30px -12px rgba(15,23,42,.18),0 2px 6px rgba(15,23,42,.05);
+    --shadow-lg:0 30px 60px -20px rgba(15,23,42,.28),0 8px 20px -8px rgba(15,23,42,.10);
+    --wrap:1200px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font),system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img,svg{display:block}
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .num{font-variant-numeric:tabular-nums}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  :focus-visible{outline:3px solid var(--accent-500);outline-offset:2px;border-radius:6px}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15.5px;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-primary{background:var(--brand-800);color:#fff;box-shadow:0 8px 20px -8px rgba(var(--brand-rgb),.45)}
+  .btn-primary:hover{background:var(--brand-700);transform:translateY(-1px)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--brand-200);background:var(--brand-50)}
+  .btn-gold{background:var(--accent-500);color:var(--brand-950)}
+  .btn-gold:hover{background:var(--accent-300)}
+  .btn-sm{height:40px;padding:0 16px;font-size:14.5px}
+  .link-arrow{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;color:var(--brand-800)}
+  .link-arrow svg{width:16px;height:16px;transition:transform .2s}
+  .link-arrow:hover svg{transform:translateX(3px)}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-700)}
+  .eyebrow::before{content:"";width:18px;height:2px;background:var(--accent-500);border-radius:2px}
+  h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.025em;color:var(--text)}
+  h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
+  h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+  p{margin:0}
+  .lead{font-size:18.5px;color:var(--muted);max-width:620px}
+  .section{padding:104px 0}
+  .section-head{display:flex;flex-direction:column;gap:14px;margin-bottom:48px}
+  .section-head.center{align-items:center;text-align:center}
+  .section-head.center .lead{margin:0 auto}
+
+  /* ---------- Header ---------- */
+  .topbar{background:var(--brand-900);color:rgba(255,255,255,.78);font-size:13.5px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
+  .topbar a{color:#fff;font-weight:600}
+  .topbar .tb-right{display:flex;gap:22px;align-items:center}
+  .topbar .tb-right span{display:inline-flex;align-items:center;gap:6px}
+  .topbar svg{width:14px;height:14px;opacity:.8}
+  header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+  header.site.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px -18px rgba(15,23,42,.35)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.03em}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:var(--brand-800);color:#fff;--logo-accent:var(--accent-300);display:grid;place-items:center}
+  .logo-mark svg{width:20px;height:20px}
+  .logo b{color:var(--logo-b);font-weight:800}
+  .nav-links{display:flex;gap:4px;align-items:center}
+  .nav-links a{padding:8px 12px;border-radius:8px;font-size:15px;font-weight:500;color:var(--text-2);white-space:nowrap;transition:background .15s,color .15s}
+  [data-font="poppins"] .nav-links a,[data-font="manrope"] .nav-links a{font-size:14.5px;padding:8px 10px}
+  .nav-links a:hover{background:var(--brand-50);color:var(--text)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;cursor:pointer}
+  .menu-btn svg{width:22px;height:22px}
+  .mobile-menu{display:none}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:72px 0 96px;background:
+      radial-gradient(900px 480px at 85% 10%,rgba(var(--accent-rgb),.14),transparent 60%),
+      radial-gradient(700px 420px at 0% 100%,rgba(var(--brand-rgb),.07),transparent 60%),
+      var(--cream);overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 70% 30%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 30%,#000 20%,transparent 75%);opacity:.9;pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--muted);box-shadow:var(--shadow-sm)}
+  .pill .tag{background:var(--green-bg);color:var(--green);font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}
+  .hero h1{font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.04;margin:22px 0 20px}
+  .hero h1 .hl{position:relative;white-space:nowrap;color:var(--brand-700)}
+  .hero h1 .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.06em;height:.26em;background:var(--accent-300);opacity:.55;z-index:-1;border-radius:4px}
+  .hero .lead{font-size:19.5px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 36px}
+  .hero-proof{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:14.5px;color:var(--muted)}
+  .hero-proof span{display:inline-flex;align-items:center;gap:8px}
+  .hero-proof svg{width:18px;height:18px;color:var(--green)}
+
+  .hero-visual{position:relative;min-height:690px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+  .tracker{position:absolute;top:58px;left:12%;right:0;padding:24px;box-shadow:var(--shadow-lg)}
+  .tracker-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .co{display:flex;gap:12px;align-items:center}
+  .co-ico{width:42px;height:42px;border-radius:12px;background:var(--brand-50);border:1px solid var(--brand-100);display:grid;place-items:center;color:var(--brand-700)}
+  .co-ico svg{width:20px;height:20px}
+  .co small{display:block;color:var(--muted);font-size:13px}
+  .co strong{font-size:16px}
+  .status{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--amber-bg);color:var(--amber);white-space:nowrap}
+  .progress{margin:22px 0 6px;height:8px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+  .progress i{display:block;height:100%;width:72%;border-radius:99px;background:linear-gradient(90deg,var(--brand-700),var(--brand-600));animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes grow{from{width:8%}}
+  .progress-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .steps{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:2px}
+  .steps li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+  .steps li:first-child{border-top:0}
+  .dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+  .dot svg{width:14px;height:14px}
+  .dot.done{background:var(--green);color:#fff}
+  .dot.now{background:#fff;border:2px solid var(--accent-500);position:relative}
+  .dot.now::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-500);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{transform:scale(.6);opacity:.5}}
+  .dot.todo{border:2px solid var(--line)}
+  .steps .t{font-size:15px;font-weight:600}
+  .steps .d{font-size:13px;color:var(--muted)}
+  .tracker-foot{display:flex;align-items:center;justify-content:flex-end;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);gap:12px}
+  .expert-btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 5px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600}
+  .expert-btn .avatar{width:34px;height:34px;font-size:12.5px}
+  .expert-btn svg{width:16px;height:16px;color:var(--muted)}
+  .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--accent-100);color:var(--accent-700);flex:none}
+
+  .deadlines{position:absolute;bottom:0;left:-4%;width:240px;padding:18px;z-index:2}
+  .dl-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;margin-bottom:10px}
+  .dl-head svg{width:16px;height:16px;color:var(--accent-700)}
+  .dl{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:14px;border-top:1px solid var(--line-soft)}
+  .dl span:first-child{font-weight:600}
+  .dl .date{font-size:12.5px;font-weight:700;padding:4px 8px;border-radius:8px;background:var(--brand-50);color:var(--brand-700)}
+  .toast{position:absolute;right:-2%;top:0;display:flex;align-items:center;gap:12px;padding:14px 18px 14px 14px;z-index:3;animation:float 5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  .toast .ok{width:36px;height:36px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center}
+  .toast .ok svg{width:18px;height:18px}
+  .toast strong{display:block;font-size:14.5px}
+  .toast small{color:var(--muted);font-size:12.5px}
+
+  /* ---------- Trust strip ---------- */
+  .trust{border-bottom:1px solid var(--line);background:#fff}
+  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:30px 24px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--brand-800)}
+  .stat span{color:var(--muted);font-size:14.5px}
+
+  .portals{padding:26px 0;background:#fff;border-bottom:1px solid var(--line)}
+  .portals .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:center}
+  .portals p{font-size:13.5px;color:var(--muted);font-weight:500}
+  .portals ul{display:flex;gap:10px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+  .portals li{font-size:13.5px;font-weight:600;color:var(--text-2);padding:7px 14px;border-radius:999px;background:var(--cream);border:1px solid var(--line)}
+
+  /* ---------- Services ---------- */
+  .tabs{display:flex;gap:6px;padding:6px;background:var(--cream);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:32px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{border:0;background:transparent;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+  .tab[aria-selected="true"]{background:#fff;color:var(--text);box-shadow:var(--shadow-sm),0 0 0 1px var(--line)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .svc{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:var(--radius-lg);background:#fff;border:1px solid var(--line);transition:border-color .2s,box-shadow .2s,transform .2s}
+  .svc:hover{border-color:var(--brand-200);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+  .svc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .svc-ico{width:46px;height:46px;border-radius:13px;background:var(--brand-50);color:var(--brand-700);display:grid;place-items:center;border:1px solid var(--brand-100)}
+  .svc-ico svg{width:22px;height:22px}
+  .svc .badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent-100);color:var(--accent-700)}
+  .svc p{color:var(--muted);font-size:15px;line-height:1.55}
+  .svc ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+  .svc li{display:flex;gap:9px;font-size:14.5px;color:var(--text-2)}
+  .svc li svg{width:16px;height:16px;color:var(--green);flex:none;margin-top:4px}
+  .svc-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .price small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+  .price b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .price b em{font-style:normal;font-size:13px;font-weight:600;color:var(--muted)}
+  .svc-more{margin-top:28px;display:flex;justify-content:center}
+  .svc-panel[hidden]{display:none}
+  .svc-panel{animation:fade .35s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+  /* ---------- How it works ---------- */
+  .how{background:#fff}
+  .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s;position:relative}
+  .how-grid::before{content:"";position:absolute;top:27px;left:12%;right:12%;height:2px;background:repeating-linear-gradient(90deg,var(--accent-300) 0 8px,transparent 8px 16px)}
+  .how-step{position:relative;text-align:center;padding:0 10px}
+  .how-num{width:56px;height:56px;margin:0 auto 20px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);display:grid;place-items:center;color:var(--brand-700);position:relative}
+  .how-num svg{width:24px;height:24px}
+  .how-num::after{counter-increment:s;content:counter(s);position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--brand-800);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+  .how-step h3{margin-bottom:8px}
+  .how-step p{color:var(--muted);font-size:15px}
+
+  /* ---------- Why ---------- */
+  .why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+  .why-left{position:sticky;top:120px;display:flex;flex-direction:column;gap:18px}
+  .call-card{margin-top:12px;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:var(--radius);background:var(--brand-50);border:1px solid var(--brand-100)}
+  .call-card .ci{width:44px;height:44px;border-radius:12px;background:var(--brand-800);color:#fff;display:grid;place-items:center;flex:none}
+  .call-card .ci svg{width:20px;height:20px}
+  .call-card small{display:block;color:var(--muted);font-size:13.5px}
+  .call-card a{font-weight:700;font-size:18px}
+  .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .feat{padding:28px;border-radius:var(--radius-lg);border:1px solid var(--line);background:#fff}
+  .feat .fi{width:44px;height:44px;border-radius:12px;background:var(--accent-100);color:var(--accent-700);display:grid;place-items:center;margin-bottom:18px}
+  .feat .fi svg{width:22px;height:22px}
+  .feat h3{margin-bottom:8px}
+  .feat p{color:var(--muted);font-size:15px}
+
+  /* ---------- Accounting band ---------- */
+  .band{background:var(--brand-800);color:rgba(255,255,255,.85);position:relative;overflow:hidden}
+  .band::before{content:"";position:absolute;width:640px;height:640px;right:-200px;top:-260px;background:radial-gradient(circle,rgba(var(--accent-rgb),.30),transparent 62%)}
+  .band-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .band h2{color:#fff}
+  .band .eyebrow{color:var(--accent-300)}
+  .band .eyebrow::before{background:var(--accent-300)}
+  .band .lead{color:rgba(255,255,255,.74)}
+  .band-list{list-style:none;padding:0;margin:28px 0 34px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+  .band-list li{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:rgba(255,255,255,.94);font-size:15.5px}
+  .band-list svg{width:20px;height:20px;color:var(--accent-300);flex:none;margin-top:2px}
+  .band-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .band-actions .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+  .band-actions .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .books{background:#fff;color:var(--text);border-radius:var(--radius-lg);padding:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+  .books-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .books-head small{color:var(--muted);font-size:13px}
+  .books-head strong{display:block;font-size:16px}
+  .chip{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--green-bg);color:var(--green)}
+  .bars{display:flex;align-items:flex-end;gap:10px;height:120px;padding:10px 0 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .bars i{flex:1;border-radius:6px 6px 0 0;background:var(--brand-100);position:relative}
+  .bars i.on{background:linear-gradient(180deg,var(--brand-600),var(--brand-800))}
+  .bar-labels{display:flex;gap:10px;font-size:11.5px;color:var(--muted);margin-bottom:16px}
+  .bar-labels span{flex:1;text-align:center}
+  .ledger{display:flex;flex-direction:column}
+  .ledger div{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line-soft);font-size:15px}
+  .ledger div span:first-child{color:var(--muted)}
+  .ledger div span:last-child{font-weight:700}
+  .ledger .total{border-top:1px solid var(--line);font-size:16px}
+  .ledger .total span:first-child{color:var(--text);font-weight:700}
+  .ledger .total span:last-child{color:var(--green)}
+
+  /* ---------- Testimonials ---------- */
+  .t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .tcard{display:flex;flex-direction:column;gap:16px;padding:26px;border-radius:var(--radius-lg);border:1px solid var(--line);background:#fff}
+  .stars{display:flex;gap:2px;color:var(--star)}
+  .stars svg{width:16px;height:16px}
+  .tcard blockquote{margin:0;font-size:15.5px;line-height:1.6;color:var(--text-2)}
+  .tcard footer{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line-soft)}
+  .tcard footer strong{display:block;font-size:15px}
+  .tcard footer small{color:var(--muted);font-size:13px}
+
+  /* ---------- Resources + FAQ ---------- */
+  .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .post{display:flex;flex-direction:column;border-radius:var(--radius-lg);border:1px solid var(--line);overflow:hidden;background:#fff;transition:box-shadow .2s,transform .2s}
+  .post:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+  .cover{height:150px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .cover::after{content:"";position:absolute;right:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;border:28px solid rgba(255,255,255,.14)}
+  .c1{background:linear-gradient(135deg,var(--brand-800),var(--brand-600))}
+  .c2{background:linear-gradient(135deg,var(--accent-700),var(--accent-500))}
+  .c3{background:linear-gradient(135deg,var(--brand-950),var(--brand-700))}
+  .cover .cat{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.18);color:#fff;padding:5px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+  .cover .big{color:#fff;font-weight:800;font-size:26px;letter-spacing:-.03em;line-height:1.1;position:relative;z-index:1}
+  .post-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .post-body h3{font-size:17.5px;line-height:1.35}
+  .post-body small{color:var(--muted);font-size:13.5px}
+  .post-body .link-arrow{margin-top:auto;padding-top:6px}
+
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+  .faq{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-weight:600;font-size:17px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .pm{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:transform .25s,background .2s}
+  .faq summary .pm svg{width:16px;height:16px}
+  .faq details[open] summary .pm{transform:rotate(45deg);background:var(--brand-800);color:#fff;border-color:var(--brand-800)}
+  .faq details p{padding:0 48px 22px 0;color:var(--muted);font-size:15.5px}
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--cream);border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .contact-info{display:flex;flex-direction:column;gap:14px;margin-top:32px}
+  .ci-row{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:var(--radius);background:#fff;border:1px solid var(--line)}
+  .ci-row .ic{width:42px;height:42px;border-radius:11px;background:var(--brand-50);color:var(--brand-700);display:grid;place-items:center;flex:none}
+  .ci-row .ic svg{width:20px;height:20px}
+  .ci-row small{display:block;color:var(--muted);font-size:13px}
+  .ci-row strong{font-size:16px}
+  form.quote{padding:34px;border-radius:var(--radius-lg);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-md);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  form.quote h3{grid-column:1/-1;font-size:22px}
+  form.quote .sub{grid-column:1/-1;color:var(--muted);font-size:15px;margin-top:-8px;margin-bottom:4px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:13.5px;font-weight:600;color:var(--text-2)}
+  .field label em{font-style:normal;color:var(--muted);font-weight:500}
+  .field input,.field select,.field textarea{height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15.5px;transition:border-color .2s,box-shadow .2s;width:100%}
+  .field textarea{height:96px;padding:12px 14px;resize:vertical}
+  .field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235B6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand-600);box-shadow:0 0 0 4px rgba(var(--brand-rgb),.14)}
+  .phone-in{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+  .phone-in:focus-within{border-color:var(--brand-600);box-shadow:0 0 0 4px rgba(var(--brand-rgb),.14)}
+  .phone-in span{display:grid;place-items:center;padding:0 12px;background:var(--cream);border-right:1px solid var(--line);font-weight:600;font-size:15px;color:var(--muted)}
+  .phone-in input{border:0;border-radius:0;box-shadow:none!important}
+  form.quote .btn{grid-column:1/-1;height:52px;font-size:16px;margin-top:4px}
+  .form-note{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted)}
+  .form-note svg{width:15px;height:15px;color:var(--green)}
+  .form-ok{grid-column:1/-1;display:none;padding:14px 16px;border-radius:12px;background:var(--green-bg);color:var(--green);font-weight:600;font-size:15px}
+
+  /* ---------- Deadline bar ---------- */
+  .deadline{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:500;min-width:0}
+  .deadline .dl-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-500);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.28);flex:none;animation:pulse 1.6s infinite}
+  .deadline span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .deadline strong{color:#fff}
+  .deadline b{color:var(--accent-300);white-space:nowrap}
+  .deadline:hover b{text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- Hero search ---------- */
+  .search{position:relative;max-width:580px;margin-top:28px}
+  .search-box{display:flex;align-items:center;gap:10px;height:60px;padding:0 7px 0 18px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-md);transition:border-color .2s,box-shadow .2s}
+  .search-box:focus-within{border-color:var(--brand-600);box-shadow:0 0 0 4px rgba(var(--brand-rgb),.12),var(--shadow-md)}
+  .search-box > svg{width:20px;height:20px;color:var(--muted);flex:none}
+  .search-box input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:16px}
+  .search-box .btn{height:46px;padding:0 18px;border-radius:11px}
+  .suggest{position:absolute;left:0;right:0;top:68px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:6px;max-height:380px;overflow:auto}
+  .suggest[hidden]{display:none}
+  .sg{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;cursor:pointer}
+  .sg[aria-selected="true"],.sg:hover{background:var(--brand-50)}
+  .sg-ico{width:36px;height:36px;border-radius:10px;background:var(--brand-50);border:1px solid var(--brand-100);color:var(--brand-700);display:grid;place-items:center;flex:none}
+  .sg-ico svg{width:18px;height:18px}
+  .sg b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+  .sg small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}
+  .sg mark{background:var(--accent-100);color:inherit;border-radius:3px;padding:0 1px}
+  .sg-type{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-left:8px}
+  .sg-empty{padding:14px;color:var(--muted);font-size:14.5px}
+  .popular{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+  .popular button{border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:500;color:var(--text-2);cursor:pointer}
+  .popular button:hover{background:#fff;border-color:var(--brand-200)}
+  .hero .hero-actions{margin:26px 0 30px}
+
+  /* ---------- Tools ---------- */
+  .tools{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tab svg{width:17px;height:17px;display:inline-block;vertical-align:-3px;margin-right:7px}
+  .tool-panel[hidden]{display:none}
+  .tool-panel{animation:fade .3s ease both}
+  .tool-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:start}
+  .panel-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:20px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .money{display:flex;align-items:stretch;height:52px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:border-color .2s,box-shadow .2s}
+  .money:focus-within{border-color:var(--brand-600);box-shadow:0 0 0 4px rgba(var(--brand-rgb),.14)}
+  .money span{display:grid;place-items:center;padding:0 13px;background:var(--cream);color:var(--muted);font-weight:600;border-right:1px solid var(--line)}
+  .money.suffix span{order:2;border-right:0;border-left:1px solid var(--line)}
+  .money input{flex:1;min-width:0;border:0;outline:0;padding:0 14px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;background:transparent}
+  input[type="range"]{width:100%;margin:12px 0 0;accent-color:var(--brand-700);height:18px}
+  .range-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:2px}
+  .seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--cream);border:1px solid var(--line);border-radius:12px}
+  .seg button{flex:1;border:0;background:transparent;padding:9px 12px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--text);box-shadow:var(--shadow-sm),0 0 0 1px var(--line)}
+  .seg input{flex:1;min-width:70px;border:0;border-radius:9px;padding:0 10px;font-weight:600;font-size:14px;background:#fff;box-shadow:0 0 0 1px var(--line) inset;outline-color:var(--brand-600)}
+  .check{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:500;cursor:pointer}
+  .check input,.ck-list input{width:18px;height:18px;accent-color:var(--brand-700);flex:none}
+  .hint{font-size:13px;color:var(--muted)}
+  details.ded{border:1px solid var(--line);border-radius:14px;padding:0 18px}
+  details.ded summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-weight:600}
+  details.ded summary::-webkit-details-marker{display:none}
+  details.ded summary em{font-style:normal;color:var(--muted);font-weight:500;font-size:14px}
+  details.ded summary svg{width:16px;height:16px;transition:transform .2s;color:var(--muted)}
+  details.ded[open] summary svg{transform:rotate(45deg)}
+  details.ded .field-row{padding-bottom:18px}
+  .fine{font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .result-card{position:sticky;top:96px;background:var(--brand-800);color:#fff;border-radius:var(--radius-lg);padding:28px;overflow:hidden;box-shadow:var(--shadow-lg)}
+  .result-card::before{content:"";position:absolute;right:-120px;top:-140px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(var(--accent-rgb),.32),transparent 65%);pointer-events:none}
+  .result-card > *{position:relative}
+  .res-label{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .res-big{font-size:clamp(34px,4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:8px 0 4px}
+  .res-sub{font-size:14.5px;color:rgba(255,255,255,.78)}
+  .res-rows{margin-top:18px;border-top:1px solid rgba(255,255,255,.16)}
+  .res-rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px}
+  .res-rows div span:first-child{color:rgba(255,255,255,.74)}
+  .res-rows div span:last-child{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+  .res-rows div.total span{color:#fff;font-size:16px;font-weight:800}
+  .res-rows div.lowest span:first-child::after{content:"Lowest";margin-left:8px;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--accent-500);color:var(--brand-950);padding:2px 6px;border-radius:5px;vertical-align:1px}
+  .regimes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .regime{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+  .regime small{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}
+  .regime b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;margin:4px 0 0;font-variant-numeric:tabular-nums}
+  .regime span{font-size:12.5px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+  .regime.best{background:#fff;border-color:#fff;color:var(--text)}
+  .regime.best small,.regime.best span{color:var(--muted)}
+  .regime.best small::after{content:"Lower tax";font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--green-bg);color:var(--green);padding:2px 7px;border-radius:5px}
+  .save{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(var(--accent-rgb),.2);border:1px solid rgba(var(--accent-rgb),.4);font-weight:600;font-size:14.5px}
+  .save svg{width:18px;height:18px;flex:none;color:var(--accent-300)}
+  table.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;font-variant-numeric:tabular-nums}
+  table.cmp th{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.65);text-align:right;padding:0 0 8px}
+  table.cmp th:first-child,table.cmp td:first-child{text-align:left}
+  table.cmp td{padding:8px 0;border-top:1px solid rgba(255,255,255,.1);text-align:right;color:rgba(255,255,255,.9)}
+  table.cmp td:first-child{color:rgba(255,255,255,.7)}
+  table.cmp tr.total td{font-weight:800;color:#fff;font-size:15px;border-top-color:rgba(255,255,255,.25)}
+  .res-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn-white{background:#fff;color:var(--brand-800)}
+  .btn-white:hover{background:var(--brand-50)}
+  .split-bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.15);margin:20px 0 10px}
+  .split-bar i{display:block;height:100%;transition:width .3s}
+  .split-bar i:first-child{background:#fff}
+  .split-bar i:last-child{background:var(--accent-500)}
+  .legend{display:flex;gap:18px;font-size:13px;color:rgba(255,255,255,.8)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:10px;height:10px;border-radius:3px;background:#fff}
+  .legend i.int{background:var(--accent-500)}
+
+  /* ---------- Compliance calendar ---------- */
+  .cal-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+  .cal-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .chip-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .chip-btn em{font-style:normal;font-size:12px;background:var(--line-soft);color:var(--muted);border-radius:99px;padding:1px 7px}
+  .chip-btn[aria-pressed="true"]{background:var(--brand-800);border-color:var(--brand-800);color:#fff}
+  .chip-btn[aria-pressed="true"] em{background:rgba(255,255,255,.2);color:#fff}
+  .cal-list{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+  .cal-item{display:grid;grid-template-columns:62px 1fr auto;gap:18px;align-items:center;padding:16px 20px;border-top:1px solid var(--line-soft)}
+  .cal-item:first-child{border-top:0}
+  .cal-date{width:62px;height:62px;border-radius:14px;background:var(--brand-50);border:1px solid var(--brand-100);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .cal-date b{font-size:23px;font-weight:800;color:var(--brand-800);font-variant-numeric:tabular-nums}
+  .cal-date small{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-top:4px}
+  .cal-item.urgent .cal-date{background:var(--amber-bg);border-color:#F2DDB8}
+  .cal-item.urgent .cal-date b{color:var(--amber)}
+  .cal-title{font-weight:700;font-size:16px;line-height:1.35}
+  .cal-desc{color:var(--muted);font-size:14px;margin-top:2px}
+  .cal-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
+  .cat{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .cat-GST{background:var(--brand-100);color:var(--brand-800)}
+  .cat-Income{background:var(--accent-100);color:var(--accent-700)}
+  .cat-TDS{background:var(--green-bg);color:var(--green)}
+  .cat-Payroll{background:#EEF0F4;color:#4A5568}
+  .cat-ROC{background:var(--amber-bg);color:var(--amber)}
+  .when{font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+  .urgent .when{color:var(--amber)}
+  .ics-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
+  .ics-btn:hover{background:var(--brand-50);color:var(--brand-700)}
+  .ics-btn svg{width:18px;height:18px}
+  .cal-more{display:flex;justify-content:center;padding:14px;border-top:1px solid var(--line-soft)}
+  .cal-more button{border:0;background:none;cursor:pointer}
+  .cal-empty{padding:28px;text-align:center;color:var(--muted)}
+  .remind{position:sticky;top:96px;background:var(--brand-800);color:#fff;border-radius:var(--radius-lg);padding:28px;overflow:hidden}
+  .remind::before{content:"";position:absolute;left:-80px;bottom:-120px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(var(--accent-rgb),.3),transparent 65%)}
+  .remind > *{position:relative}
+  .remind .ri{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;margin-bottom:18px}
+  .remind .ri svg{width:24px;height:24px;color:var(--accent-300)}
+  .remind h3{color:#fff;font-size:22px;margin-bottom:10px}
+  .remind p{color:rgba(255,255,255,.78);font-size:15px;margin-bottom:22px}
+  .remind ul{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px}
+  .remind li{display:flex;gap:10px;font-size:14.5px;color:rgba(255,255,255,.9)}
+  .remind li svg{width:18px;height:18px;color:var(--accent-300);flex:none;margin-top:2px}
+  .remind .fine{color:rgba(255,255,255,.6);margin-top:16px}
+
+  /* ---------- Document checklist ---------- */
+  .checklist{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ck-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;align-items:start}
+  .ck-services{display:flex;flex-direction:column;gap:8px}
+  .ck-svc{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+  .ck-svc .svc-ico{width:38px;height:38px;border-radius:10px}
+  .ck-svc .svc-ico svg{width:18px;height:18px}
+  .ck-svc small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+  .ck-svc > svg{margin-left:auto;width:16px;height:16px;color:var(--muted)}
+  .ck-svc:hover{border-color:var(--brand-200)}
+  .ck-svc[aria-pressed="true"]{border-color:var(--brand-700);background:var(--brand-50);box-shadow:inset 0 0 0 1px var(--brand-700)}
+  .ck-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-md)}
+  .ck-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .ck-top h3{font-size:21px}
+  .ck-top p{color:var(--muted);font-size:14.5px;margin-top:4px}
+  .ck-count{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--green-bg);color:var(--green);white-space:nowrap}
+  .ck-card .progress{margin:18px 0 4px}
+  .ck-card .progress i{animation:none;transition:width .3s}
+  .ck-list{list-style:none;padding:0;margin:14px 0 0}
+  .ck-list label{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-top:1px dashed var(--line);cursor:pointer;border-radius:8px}
+  .ck-list label:hover{background:var(--cream)}
+  .ck-list input{margin-top:3px}
+  .ck-list b{display:block;font-size:15px;font-weight:600}
+  .ck-list small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .ck-list input:checked + span b{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+  .ck-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn-wa{background:#1FAF5A;color:#fff}
+  .btn-wa:hover{background:#18994E}
+
+  .tool-grid > *,.cal-grid > *,.ck-grid > *{min-width:0}
+  @media (max-width:960px){
+    .tool-grid,.cal-grid,.ck-grid{grid-template-columns:1fr}
+    .result-card,.remind{position:relative;top:auto}
+    .ck-services{display:grid;grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .search-box{height:56px;padding-left:14px}
+    .suggest{top:64px}
+    .search-box .btn{display:none}
+    .panel-card,.result-card,.ck-card,.remind{padding:20px}
+    .field-row{grid-template-columns:1fr}
+    .regime b{font-size:21px}
+    .cal-item{grid-template-columns:52px 1fr auto;gap:12px;padding:14px}
+    .cal-date{width:52px;height:52px;border-radius:12px}
+    .cal-date b{font-size:19px}
+    .cal-title{font-size:15px}
+    .ck-services{grid-template-columns:1fr}
+    .ck-svc{padding:12px 14px}
+    .ck-actions .btn,.res-cta .btn{white-space:normal;text-align:center;height:auto;min-height:48px;padding:12px 18px;width:100%}
+    #toolTabs .tab svg{display:none}
+  }
+
+  /* ---------- Footer ---------- */
+  footer.site{background:var(--brand-950);color:rgba(255,255,255,.64);font-size:14.5px;padding:72px 0 28px}
+  .f-grid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:36px}
+  .f-brand .logo{color:#fff}
+  .f-brand .logo b{color:var(--accent-300)}
+  .f-brand .logo-mark{background:#fff;color:var(--brand-800);--logo-accent:var(--accent-500)}
+
+  /* ---------- Review-only design-options panel (remove before launch) ---------- */
+  .studio{position:fixed;left:calc(22px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:70;font-size:14px}
+  .studio-toggle{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px 0 9px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-lg);cursor:pointer;text-align:left}
+  .studio-toggle small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.2}
+  .studio-toggle b{display:block;font-size:14px;line-height:1.25;white-space:nowrap}
+  .studio-toggle > svg{width:16px;height:16px;color:var(--muted);transition:transform .2s}
+  .studio-toggle[aria-expanded="true"] > svg{transform:rotate(180deg)}
+  .sw{width:34px;height:34px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(15,23,42,.12);background:linear-gradient(135deg,var(--sw1) 0 54%,var(--sw2) 54% 100%)}
+  .studio-panel{position:absolute;left:0;bottom:calc(100% + 10px);width:min(400px,calc(100vw - 32px));max-height:min(74vh,640px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);padding:18px;animation:fade .2s ease both}
+  .studio-panel[hidden]{display:none}
+  .studio-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .studio-head strong{font-size:16px}
+  .studio-head span{font-size:11.5px;font-weight:700;color:var(--amber);background:var(--amber-bg);padding:3px 8px;border-radius:999px}
+  .studio-label{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+  .studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .opt{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:left;transition:background .15s,border-color .15s,box-shadow .15s}
+  .opt:hover{background:var(--cream)}
+  .opt[aria-checked="true"]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
+  .opt .sw{width:28px;height:28px}
+  .opt b{display:block;font-size:13.5px;line-height:1.25}
+  .opt small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+  .opt .rec{display:inline-block;margin-left:4px;font-size:10px;font-weight:700;color:var(--green);vertical-align:1px}
+  .fopt{padding:10px 12px;flex-direction:column;align-items:flex-start;gap:2px}
+  .fopt b{font-size:18px;letter-spacing:-.02em}
+  .studio-nav{display:flex;gap:8px;margin-top:16px}
+  .studio-nav button{flex:1;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px;cursor:pointer}
+  .studio-nav button:hover{background:var(--cream)}
+  .f-brand p{margin:16px 0 20px;max-width:300px;line-height:1.6}
+  .f-contact{display:flex;flex-direction:column;gap:8px}
+  .f-contact a{color:rgba(255,255,255,.92);font-weight:600}
+  .socials{display:flex;gap:8px;margin-top:20px}
+  .socials a{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:rgba(255,255,255,.82);transition:background .2s}
+  .socials a:hover{background:rgba(255,255,255,.08)}
+  .socials svg{width:17px;height:17px}
+  .f-col h4{color:#fff;font-size:14.5px;letter-spacing:0;margin-bottom:16px}
+  .f-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+  .f-col a:hover{color:#fff}
+  .f-bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px}
+
+  .wa{position:fixed;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 16px;border-radius:999px;background:#1FAF5A;color:#fff;font-weight:700;font-size:15px;box-shadow:0 14px 30px -10px rgba(16,120,60,.6);transition:transform .2s}
+  .wa:hover{transform:translateY(-2px)}
+  .wa svg{width:24px;height:24px}
+
+  /* =====================================================================
+     MOTION. Everything that hides content is scoped to html.motion, which is
+     only set when the visitor has NOT asked for reduced motion.
+     ===================================================================== */
+  :root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-spring:cubic-bezier(.34,1.56,.64,1)}
+  @keyframes revealUp{from{opacity:0;transform:translateY(32px)}}
+  @keyframes revealLeft{from{opacity:0;transform:translateX(-40px)}}
+  @keyframes revealRight{from{opacity:0;transform:translateX(40px)}}
+  @keyframes revealScale{from{opacity:0;transform:scale(.92)}}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+  @keyframes wordUp{from{opacity:0;transform:translateY(.5em) rotate(3deg);filter:blur(8px)}}
+  @keyframes drawX{from{transform:scaleX(0)}}
+  @keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+  @keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.96)}}
+  @keyframes slideInL{from{opacity:0;transform:translateX(-50px)}}
+  @keyframes slideInR{from{opacity:0;transform:translateX(50px) translateY(-10px)}}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  @keyframes drift1{to{transform:translate(-90px,70px) scale(1.15)}}
+  @keyframes drift2{to{transform:translate(80px,-60px) scale(.9)}}
+  @keyframes drift3{to{transform:translate(70px,-50px) scale(1.1)}}
+  @keyframes ping{75%,100%{transform:scale(1.45);opacity:0}}
+  @keyframes shimmer{to{background-position:200% 0}}
+
+  /* Slide-in animations must never cause sideways scrolling (clip keeps sticky elements working) */
+  main,footer.site,.topbar{overflow-x:clip}
+
+  /* Concept preview bar (client review only) */
+  .concept-bar{background:var(--amber-bg);color:#6B420A;border-bottom:1px solid #F0D9B0;font-size:13.5px}
+  .concept-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-block:8px}
+  .concept-bar .cb-tag{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:#6B420A;color:#fff;padding:3px 8px;border-radius:6px}
+
+  /* Safe areas on phones with notches / side bars */
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:55;background:var(--bg)}
+
+  /* Scroll progress */
+  .scroll-progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:120;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--brand-600),var(--accent-500));pointer-events:none}
+
+  /* Hero aurora */
+  .aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .aurora i{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+  .aurora i:nth-child(1){width:480px;height:480px;right:4%;top:-140px;background:rgba(var(--brand-rgb),.20);animation:drift1 16s ease-in-out infinite alternate}
+  .aurora i:nth-child(2){width:360px;height:360px;right:30%;top:220px;background:rgba(var(--accent-rgb),.20);animation:drift2 19s ease-in-out infinite alternate}
+  .aurora i:nth-child(3){width:420px;height:420px;left:-140px;bottom:-180px;background:rgba(var(--brand-rgb),.12);animation:drift3 23s ease-in-out infinite alternate}
+
+  /* Hero entrance */
+  .search{z-index:20}
+  .motion .hero .pill{animation:rise .8s var(--ease-out) .05s backwards}
+  .motion .hero h1 .w{display:inline-block;animation:wordUp .9s var(--ease-out) backwards;animation-delay:calc(var(--i) * 65ms + 120ms)}
+  .motion .hero h1 .hl::after{transform-origin:0 50%;animation:drawX 1s var(--ease-out) 1s backwards}
+  .motion .hero .lead{animation:rise .9s var(--ease-out) .55s backwards}
+  .motion .hero .search{animation:rise .9s var(--ease-out) .7s backwards}
+  .motion .hero .hero-actions{animation:rise .9s var(--ease-out) .85s backwards}
+  .motion .hero .hero-proof{animation:rise .9s var(--ease-out) 1s backwards}
+  .motion .hero .tracker{animation:cardIn 1.1s var(--ease-out) .3s backwards}
+  .motion .hero .steps li{animation:rise .6s var(--ease-out) backwards}
+  .motion .hero .steps li:nth-child(1){animation-delay:.8s}
+  .motion .hero .steps li:nth-child(2){animation-delay:.95s}
+  .motion .hero .steps li:nth-child(3){animation-delay:1.1s}
+  .motion .hero .steps li:nth-child(4){animation-delay:1.25s}
+  .motion .hero .dot.done{animation:pop .5s var(--ease-spring) backwards}
+  .motion .hero .steps li:nth-child(1) .dot.done{animation-delay:1s}
+  .motion .hero .steps li:nth-child(2) .dot.done{animation-delay:1.15s}
+  .motion .hero .deadlines{animation:slideInL 1s var(--ease-out) .75s backwards}
+  .motion .hero .dl{animation:rise .5s var(--ease-out) backwards}
+  .motion .hero .dl:nth-child(2){animation-delay:1.1s}
+  .motion .hero .dl:nth-child(3){animation-delay:1.2s}
+  .motion .hero .dl:nth-child(4){animation-delay:1.3s}
+  .motion .hero .toast{animation:slideInR 1s var(--ease-out) 1.1s backwards,float 5s ease-in-out 2.1s infinite}
+  .toast-body{transition:opacity .35s ease,transform .35s var(--ease-out)}
+  .toast-body.out{opacity:0;transform:translateY(-8px)}
+  .toast .ok{transition:transform .4s var(--ease-spring)}
+  .toast.flip .ok{transform:scale(1.18) rotate(-8deg)}
+
+  /* Scroll reveals */
+  /* Content stays visible at rest; the animation only plays once an element is about to scroll in */
+  .motion .reveal.in{animation:var(--anim,revealUp) .95s var(--ease-out) var(--d,0ms) backwards}
+  .motion .reveal-left{--anim:revealLeft}
+  .motion .reveal-right{--anim:revealRight}
+  .motion .reveal-scale{--anim:revealScale}
+  .motion .section-head.in .eyebrow::before{animation:drawX .8s var(--ease-out) .25s backwards;transform-origin:0 50%}
+
+  /* How it works: line draws, icons pop */
+  .motion .how-grid.in::before{transform-origin:0 50%;animation:drawX 1.6s var(--ease-out) .2s backwards}
+  .motion .how-step.in .how-num{animation:pop .7s var(--ease-spring) calc(var(--d,0ms) + 150ms) backwards}
+
+  /* Accounting chart grows */
+  @keyframes growY{from{transform:scaleY(0)}}
+  .motion .books.in .bars i{transform-origin:50% 100%;animation:growY 1s var(--ease-out) backwards}
+  .motion .books.in .bars i:nth-child(1){animation-delay:.25s}
+  .motion .books.in .bars i:nth-child(2){animation-delay:.33s}
+  .motion .books.in .bars i:nth-child(3){animation-delay:.41s}
+  .motion .books.in .bars i:nth-child(4){animation-delay:.49s}
+  .motion .books.in .bars i:nth-child(5){animation-delay:.57s}
+  .motion .books.in .bars i:nth-child(6){animation-delay:.65s}
+
+  /* Staggered lists */
+  .motion .svc-panel.anim .svc{animation:rise .6s var(--ease-out) backwards;animation-delay:calc(var(--i) * 70ms)}
+  .motion .cal-item{animation:rise .5s var(--ease-out) backwards;animation-delay:calc(var(--i) * 45ms)}
+  .motion .ck-list li{animation:rise .45s var(--ease-out) backwards;animation-delay:calc(var(--i) * 40ms)}
+  .motion .faq details[open] p{animation:rise .45s var(--ease-out)}
+  .ck-list input:checked{animation:pop .35s var(--ease-spring)}
+
+  /* Portals marquee */
+  .marquee{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee ul{flex-wrap:nowrap;width:max-content;gap:0}
+  .marquee li{margin-right:10px;white-space:nowrap}
+  .motion .hero h1:not(.split){visibility:hidden}
+  .motion .marquee ul{animation:marquee 32s linear infinite}
+  .marquee:hover ul{animation-play-state:paused}
+  .portals .wrap{flex-wrap:nowrap}
+  .portals p{white-space:nowrap}
+
+  /* Sliding tab indicator */
+  .tabs{position:relative}
+  .tab{position:relative;z-index:1}
+  .tab-ink{position:absolute;left:0;top:6px;height:calc(100% - 12px);border-radius:999px;background:#fff;box-shadow:var(--shadow-sm),0 0 0 1px var(--line);transition:transform .45s var(--ease-out),width .45s var(--ease-out);pointer-events:none;z-index:0}
+  .tabs.has-ink .tab[aria-selected="true"]{background:transparent;box-shadow:none}
+
+  /* Nav underline + scrollspy */
+  .nav-links a{position:relative}
+  .nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--brand-700);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease-out)}
+  .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+  .nav-links a.active{color:var(--text)}
+
+  /* Micro-interactions */
+  .btn{position:relative;overflow:hidden;isolation:isolate}
+  .btn-primary::after,.btn-gold::after,.btn-white::after,.btn-wa::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.35) 50%,transparent 75%);transform:translateX(-130%);transition:transform .8s var(--ease-out)}
+  .btn-white::after{background:linear-gradient(110deg,transparent 25%,rgba(var(--brand-rgb),.12) 50%,transparent 75%)}
+  .btn:hover::after{transform:translateX(130%)}
+  .btn > svg:last-child:not(:first-child){transition:transform .3s var(--ease-out)}
+  .btn:hover > svg:last-child:not(:first-child){transform:translateX(4px)}
+  .btn:active{transform:scale(.97)}
+  .svc-ico,.feat .fi,.how-num,.ci-row .ic,.sg-ico{transition:transform .45s var(--ease-spring),background .3s}
+  .svc:hover .svc-ico,.ck-svc:hover .svc-ico{transform:translateY(-3px) rotate(-8deg)}
+  .feat{transition:transform .35s var(--ease-out),box-shadow .35s,border-color .35s}
+  .feat:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--brand-200)}
+  .feat:hover .fi{transform:scale(1.1) rotate(6deg)}
+  .how-step:hover .how-num{transform:translateY(-4px) scale(1.06)}
+  .tcard{transition:transform .35s var(--ease-out),box-shadow .35s}
+  .tcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+  .cover::after{transition:transform .8s var(--ease-out)}
+  .post:hover .cover::after{transform:scale(1.25) rotate(20deg)}
+  .ci-row{transition:transform .3s var(--ease-out),border-color .3s}
+  a.ci-row:hover{transform:translateX(4px);border-color:var(--brand-200)}
+  a.ci-row:hover .ic{transform:rotate(-10deg) scale(1.08)}
+  .cal-item{transition:background .2s}
+  .cal-item:hover{background:var(--cream)}
+  .regime{transition:background .4s,color .4s,transform .45s var(--ease-spring),border-color .4s}
+  .regime.best{transform:translateY(-3px)}
+  .wa::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #1FAF5A;animation:ping 2.6s cubic-bezier(0,0,.2,1) infinite;pointer-events:none}
+  .progress i{background-size:200% 100%!important;background-image:linear-gradient(90deg,var(--brand-700),var(--brand-600),var(--brand-700))!important;animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both,shimmer 2.4s linear infinite}
+  .ck-card .progress i{animation:shimmer 2.4s linear infinite}
+  @media print{
+    .motion .reveal,.motion .hero h1:not(.split){opacity:1!important;visibility:visible!important;animation:none!important}
+    .studio,.wa,.scroll-progress,.aurora{display:none!important}
+  }
+  @media (max-width:640px){
+    .portals .wrap{flex-wrap:wrap;gap:12px}
+    .marquee{flex-basis:100%}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1280px){
+    .nav-cta .btn-ghost{display:none}
+  }
+  @media (max-width:1140px){
+    .nav-links{display:none}
+    .menu-btn{display:inline-flex}
+    .nav-cta .btn-ghost{display:none}
+    .mobile-menu.open{display:block;border-top:1px solid var(--line);background:#fff;padding:12px 24px 20px}
+    .mobile-menu a{display:block;padding:12px 4px;font-weight:600;border-bottom:1px solid var(--line-soft)}
+    .mobile-menu .btn{margin-top:14px;width:100%}
+    .t-grid{grid-template-columns:1fr 1fr}
+    .f-grid{grid-template-columns:1fr 1fr 1fr}
+    .f-brand{grid-column:1/-1}
+  }
+  @media (max-width:960px){
+    .section{padding:80px 0}
+    .hero-grid,.why-grid,.band-grid,.faq-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
+    .why-left{position:static}
+    .hero-visual{min-height:690px;max-width:560px;width:100%;margin:0 auto}
+    .svc-grid,.res-grid{grid-template-columns:1fr 1fr}
+    .how-grid{grid-template-columns:1fr 1fr;gap:40px 20px}
+    .how-grid::before{display:none}
+    .trust .wrap{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0;padding-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:0 16px}
+    .topbar .tb-right{display:none}
+    .topbar .wrap{justify-content:center}
+    .topbar{font-size:12.5px}
+    .deadline b{display:none}
+    .nav{height:64px}
+    .nav-cta .btn-primary{display:none}
+    .hero{padding:48px 0 64px}
+    .hero .lead{font-size:17px}
+    .hero h1 .hl{white-space:normal}
+    .hero-actions .btn{flex:1 1 100%}
+    .hero-visual{min-height:auto;display:flex;flex-direction:column;gap:14px}
+    .tracker,.deadlines,.toast{position:relative;inset:auto;width:auto;left:auto;right:auto;bottom:auto;top:auto;animation:none}
+    .toast{order:-1;align-self:flex-start}
+    .tracker{padding:18px}
+    .svc-grid,.res-grid,.feat-grid,.t-grid{grid-template-columns:1fr}
+    .how-grid{grid-template-columns:1fr}
+    .band-list{grid-template-columns:1fr}
+    .stat{padding:22px 0 22px 16px}
+    .stat b{font-size:24px}
+    form.quote{grid-template-columns:1fr;padding:22px}
+    .f-grid{grid-template-columns:1fr 1fr}
+    .faq details p{padding-right:0}
+    .wa{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:0;width:54px;justify-content:center}
+    .wa span{display:none}
+    .studio{left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+    .studio-toggle{height:54px;padding:0 12px 0 9px}
+    .studio-toggle span.txt{display:none}
+    .section-head{margin-bottom:32px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProg" aria-hidden="true"></div>
+<div class="concept-bar" role="note">
+  <div class="wrap"><span class="cb-tag">Design concept</span><span>Website redesign preview for AdviseBrain. This is not the live website, and forms on this page are not connected.</span></div>
+</div>
+
+<!-- Inline icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 12 4l8 16"/><path d="M7.5 13h9" style="stroke:var(--logo-accent)"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2h-3c-3 0-4 2-4 4.5V9H8v4h2v9h4v-9h3l.5-4z"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-cal-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v6M9 16h6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h10M11 12h10M11 18h10"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-left" style="min-width:0;display:flex"><a class="deadline" id="deadlineBar" href="#calendar"><span class="dl-dot"></span><span id="deadlineText">Serving founders and small businesses across 500+ locations in India</span><b>See all due dates →</b></a></div>
+    <div class="tb-right">
+      <span class="hours"><svg><use href="#i-clock"/></svg>Mon–Sun, 10 AM – 7 PM</span>
+      <span><svg><use href="#i-phone"/></svg><a href="tel:+919220347573" class="num">+91 92203 47573</a></span>
+    </div>
+  </div>
+</div>
+
+<header class="site" id="header">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="AdviseBrain home">
+      <span class="logo-mark"><svg><use href="#i-logo"/></svg></span>
+      <span>Advise<b>Brain</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#tools">Tax calculators</a>
+      <a href="#calendar">Due dates</a>
+      <a href="#checklist">Checklists</a>
+      <a href="#resources">Guides</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost btn-sm">Contact</a>
+      <a href="#contact" class="btn btn-primary btn-sm">Free consultation</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#tools">Tax calculators</a>
+    <a href="#calendar">Due dates</a>
+    <a href="#checklist">Document checklists</a>
+    <a href="#resources">Guides</a>
+    <a href="#contact" class="btn btn-primary">Book a free consultation</a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="tag">New</span>2026 guide: Private Limited vs LLP — which is better?</span>
+        <h1>Tax, compliance and registrations, <span class="hl">handled by experts.</span></h1>
+        <p class="lead">GST, ITR, company registration and year-round compliance for Indian founders and small businesses. One expert, clear pricing, and updates on WhatsApp.</p>
+        <div class="search" id="search">
+          <div class="search-box">
+            <svg><use href="#i-search"/></svg>
+            <label for="q" class="sr-only">Search services, tools and guides</label>
+            <input id="q" type="search" autocomplete="off" placeholder="Search e.g. GST registration, ITR, tax calculator" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+            <button type="button" class="btn btn-primary" id="qGo">Search</button>
+          </div>
+          <div class="suggest" id="suggest" role="listbox" hidden></div>
+          <div class="popular"><span>Popular:</span>
+            <button type="button" data-q="GST registration">GST registration</button>
+            <button type="button" data-q="Income tax calculator">Tax calculator</button>
+            <button type="button" data-q="Private Limited">Company registration</button>
+            <button type="button" data-q="Due dates">Due dates</button>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book a free consultation <svg><use href="#i-arrow"/></svg></a>
+          <a href="#services" class="btn btn-ghost">Explore services</a>
+        </div>
+        <div class="hero-proof">
+          <span><svg><use href="#i-check-circle"/></svg>100% online process</span>
+          <span><svg><use href="#i-check-circle"/></svg>500+ locations across India</span>
+          <span><svg><use href="#i-check-circle"/></svg>Support 7 days a week</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="card tracker">
+          <div class="tracker-top">
+            <div class="co">
+              <div class="co-ico"><svg><use href="#i-building"/></svg></div>
+              <div><small>Private Limited registration</small><strong>Sharma Foods Pvt Ltd</strong></div>
+            </div>
+            <span class="status">In progress</span>
+          </div>
+          <div class="progress"><i></i></div>
+          <div class="progress-meta"><span>Step 3 of 4</span><span class="num">72% complete</span></div>
+          <ul class="steps">
+            <li><span class="dot done"><svg><use href="#i-check"/></svg></span><div><div class="t">Digital signatures (DSC)</div><div class="d">Issued for 2 directors</div></div><span class="d num">12 Dec</span></li>
+            <li><span class="dot done"><svg><use href="#i-check"/></svg></span><div><div class="t">Company name approved</div><div class="d">Reserved on MCA portal</div></div><span class="d num">16 Dec</span></li>
+            <li><span class="dot now"></span><div><div class="t">MOA &amp; AOA filing</div><div class="d">Under review by your expert</div></div><span class="d num">Today</span></li>
+            <li><span class="dot todo"></span><div><div class="t">Certificate of Incorporation</div><div class="d">PAN &amp; TAN included</div></div><span class="d num">~28 Dec</span></li>
+          </ul>
+          <div class="tracker-foot">
+            <span class="expert-btn"><span class="avatar">NS</span>Message expert<svg><use href="#i-msg"/></svg></span>
+          </div>
+        </div>
+
+        <div class="card deadlines">
+          <div class="dl-head"><svg><use href="#i-bell"/></svg>Upcoming deadlines</div>
+          <div class="dl"><span>TDS deposit</span><span class="date num">07 Jan</span></div>
+          <div class="dl"><span>GSTR-1</span><span class="date num">11 Jan</span></div>
+          <div class="dl"><span>GSTR-3B</span><span class="date num">20 Jan</span></div>
+        </div>
+
+        <div class="card toast">
+          <span class="ok"><svg><use href="#i-check"/></svg></span>
+          <div class="toast-body" id="toastBody"><strong>GST registration approved</strong><small>GSTIN issued · just now</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRUST ================= -->
+  <section class="trust" aria-label="Key facts">
+    <div class="wrap">
+      <div class="stat"><b class="num" data-count="500" data-suffix="+">500+</b><span>Locations served across India</span></div>
+      <div class="stat"><b class="num" data-count="35" data-suffix="+">35+</b><span>Registration, tax &amp; compliance services</span></div>
+      <div class="stat"><b class="num" data-count="7" data-suffix=" days">7 days</b><span>Expert support, 10 AM – 7 PM</span></div>
+      <div class="stat"><b>₹0</b><span>For your first consultation</span></div>
+    </div>
+  </section>
+  <div class="portals">
+    <div class="wrap">
+      <p>We file directly on official portals</p>
+      <div class="marquee">
+        <ul id="portalList">
+          <li>MCA</li><li>GST Portal</li><li>Income Tax e-Filing</li><li>FSSAI</li><li>Udyam (MSME)</li><li>IP India</li><li>EPFO &amp; ESIC</li><li>TRACES</li><li>Shop &amp; Establishment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
+        <h2>Everything your business needs to stay compliant</h2>
+        <p class="lead">From registering your company to filing every return after that. Pick a category to see what's included.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Service categories" id="tabs"></div>
+      <div id="panels"></div>
+      <div class="svc-more"><a href="#contact" class="link-arrow">Not sure what you need? Ask an expert for free <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- ================= FREE TOOLS ================= -->
+  <section class="section tools" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Free tools</span>
+        <h2>Tax calculators that answer in seconds</h2>
+        <p class="lead">No sign-up needed. Updated for FY 2026-27, the first tax year under the new Income-tax Act, 2025.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Calculators" id="toolTabs">
+        <button class="tab" type="button" role="tab" id="tt-tax" aria-controls="tp-tax" aria-selected="true"><svg><use href="#i-calc"/></svg>Income tax</button>
+        <button class="tab" type="button" role="tab" id="tt-gst" aria-controls="tp-gst" aria-selected="false" tabindex="-1"><svg><use href="#i-percent"/></svg>GST</button>
+        <button class="tab" type="button" role="tab" id="tt-emi" aria-controls="tp-emi" aria-selected="false" tabindex="-1"><svg><use href="#i-bank"/></svg>Loan EMI</button>
+        <button class="tab" type="button" role="tab" id="tt-hra" aria-controls="tp-hra" aria-selected="false" tabindex="-1"><svg><use href="#i-home"/></svg>HRA exemption</button>
+      </div>
+
+      <!-- Income tax -->
+      <div class="tool-panel" id="tp-tax" role="tabpanel" aria-labelledby="tt-tax">
+        <div class="tool-grid">
+          <div class="panel-card">
+            <div class="field">
+              <label for="tx-income">Annual income from salary, pension or business</label>
+              <div class="money"><span>₹</span><input id="tx-income" inputmode="numeric" value="15,00,000"></div>
+              <input type="range" id="tx-income-r" min="0" max="5000000" step="25000" value="1500000" aria-label="Annual income">
+              <div class="range-meta"><span>₹0</span><span>₹50 lakh+</span></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="tx-other">Other income <em>(interest, rent)</em></label><div class="money"><span>₹</span><input id="tx-other" inputmode="numeric" value="0"></div></div>
+              <div class="field"><label>Standard deduction</label><label class="check"><input type="checkbox" id="tx-sal" checked> I'm salaried or a pensioner</label></div>
+            </div>
+            <div class="field">
+              <label>Your age</label>
+              <div class="seg" id="tx-age"><button type="button" aria-pressed="true" data-v="0">Below 60</button><button type="button" aria-pressed="false" data-v="60">60 to 79</button><button type="button" aria-pressed="false" data-v="80">80 and above</button></div>
+            </div>
+            <details class="ded" open>
+              <summary><span>Deductions <em>· old regime only</em></span><svg><use href="#i-plus"/></svg></summary>
+              <div class="field-row">
+                <div class="field"><label for="tx-80c">80C investments <em>(max ₹1.5L)</em></label><div class="money"><span>₹</span><input id="tx-80c" inputmode="numeric" value="1,50,000"></div></div>
+                <div class="field"><label for="tx-80d">80D health insurance <em>(max ₹1L)</em></label><div class="money"><span>₹</span><input id="tx-80d" inputmode="numeric" value="25,000"></div></div>
+                <div class="field"><label for="tx-home">Home loan interest <em>(max ₹2L)</em></label><div class="money"><span>₹</span><input id="tx-home" inputmode="numeric" value="0"></div></div>
+                <div class="field"><label for="tx-hra">HRA exemption &amp; others</label><div class="money"><span>₹</span><input id="tx-hra" inputmode="numeric" value="0"></div><button type="button" class="link-arrow" id="toHra" style="border:0;background:none;padding:6px 0 0;cursor:pointer;font-size:13.5px">Calculate HRA <svg><use href="#i-arrow"/></svg></button></div>
+              </div>
+            </details>
+            <p class="fine">Estimate for resident individuals for FY 2026-27. Includes the Section 87A rebate (up to ₹60,000 new / ₹12,500 old), marginal relief, surcharge and 4% cess. Rates unchanged by Budget 2026. Surcharge marginal relief is not included.</p>
+          </div>
+          <div class="result-card" aria-live="polite">
+            <div class="res-label">Your estimated tax · FY 2026-27</div>
+            <div class="regimes">
+              <div class="regime" id="rg-new"><small>New regime</small><b id="tx-new">₹0</b><span id="tx-new-m"></span></div>
+              <div class="regime" id="rg-old"><small>Old regime</small><b id="tx-old">₹0</b><span id="tx-old-m"></span></div>
+            </div>
+            <div class="save" id="tx-save"><svg><use href="#i-sparkle"/></svg><span></span></div>
+            <table class="cmp"><thead><tr><th></th><th>New</th><th>Old</th></tr></thead><tbody id="tx-rows"></tbody></table>
+            <div class="res-cta"><a href="#contact" class="btn btn-white">File my ITR with an expert <svg><use href="#i-arrow"/></svg></a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GST -->
+      <div class="tool-panel" id="tp-gst" role="tabpanel" aria-labelledby="tt-gst" hidden>
+        <div class="tool-grid">
+          <div class="panel-card">
+            <div class="field">
+              <label for="g-amt">Amount</label>
+              <div class="money"><span>₹</span><input id="g-amt" inputmode="numeric" value="10,000"></div>
+            </div>
+            <div class="field"><label>This amount is</label>
+              <div class="seg" id="g-mode"><button type="button" aria-pressed="true" data-v="add">Before GST (add GST)</button><button type="button" aria-pressed="false" data-v="remove">Including GST (remove GST)</button></div>
+            </div>
+            <div class="field"><label>GST rate</label>
+              <div class="seg" id="g-rate"><button type="button" aria-pressed="false" data-v="3">3%</button><button type="button" aria-pressed="true" data-v="5">5%</button><button type="button" aria-pressed="false" data-v="18">18%</button><button type="button" aria-pressed="false" data-v="40">40%</button><input id="g-custom" inputmode="decimal" placeholder="Other %" aria-label="Custom GST rate"></div>
+              <span class="hint">GST 2.0 (from 22 Sep 2025): most items are 5% or 18%, luxury and sin goods 40%, gold 3%.</span>
+            </div>
+            <div class="field"><label>Type of supply</label>
+              <div class="seg" id="g-supply"><button type="button" aria-pressed="true" data-v="intra">Within my state (CGST + SGST)</button><button type="button" aria-pressed="false" data-v="inter">To another state (IGST)</button></div>
+            </div>
+            <p class="fine">Check the exact rate for your item's HSN or SAC code before invoicing. Our experts can confirm it for free.</p>
+          </div>
+          <div class="result-card" aria-live="polite">
+            <div class="res-label">Total amount</div>
+            <div class="res-big num" id="g-total">₹0</div>
+            <div class="res-sub" id="g-sub"></div>
+            <div class="res-rows" id="g-rows"></div>
+            <div class="res-cta"><a href="#services" class="btn btn-white" data-tab="reg">Get GST registration <svg><use href="#i-arrow"/></svg></a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMI -->
+      <div class="tool-panel" id="tp-emi" role="tabpanel" aria-labelledby="tt-emi" hidden>
+        <div class="tool-grid">
+          <div class="panel-card">
+            <div class="field">
+              <label for="e-amt">Loan amount</label>
+              <div class="money"><span>₹</span><input id="e-amt" inputmode="numeric" value="10,00,000"></div>
+              <input type="range" id="e-amt-r" min="50000" max="20000000" step="50000" value="1000000" aria-label="Loan amount">
+              <div class="range-meta"><span>₹50,000</span><span>₹2 crore</span></div>
+            </div>
+            <div class="field">
+              <label for="e-rate">Interest rate (per year)</label>
+              <div class="money suffix"><span>%</span><input id="e-rate" inputmode="decimal" value="11"></div>
+              <input type="range" id="e-rate-r" min="5" max="24" step="0.05" value="11" aria-label="Interest rate">
+              <div class="range-meta"><span>5%</span><span>24%</span></div>
+            </div>
+            <div class="field">
+              <label for="e-yrs">Tenure</label>
+              <div class="money suffix"><span>years</span><input id="e-yrs" inputmode="numeric" value="5"></div>
+              <input type="range" id="e-yrs-r" min="1" max="30" step="1" value="5" aria-label="Tenure in years">
+              <div class="range-meta"><span>1 year</span><span>30 years</span></div>
+            </div>
+          </div>
+          <div class="result-card" aria-live="polite">
+            <div class="res-label">Monthly EMI</div>
+            <div class="res-big num" id="e-emi">₹0</div>
+            <div class="res-sub" id="e-sub"></div>
+            <div class="split-bar"><i id="e-bar-p"></i><i id="e-bar-i"></i></div>
+            <div class="legend"><span><i></i>Principal</span><span><i class="int"></i>Interest</span></div>
+            <div class="res-rows" id="e-rows"></div>
+            <div class="res-cta"><a href="#services" class="btn btn-white" data-tab="loans">Check loan eligibility free <svg><use href="#i-arrow"/></svg></a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HRA -->
+      <div class="tool-panel" id="tp-hra" role="tabpanel" aria-labelledby="tt-hra" hidden>
+        <div class="tool-grid">
+          <div class="panel-card">
+            <div class="field-row">
+              <div class="field"><label for="h-basic">Basic salary + DA <em>(per year)</em></label><div class="money"><span>₹</span><input id="h-basic" inputmode="numeric" value="6,00,000"></div></div>
+              <div class="field"><label for="h-hra">HRA received <em>(per year)</em></label><div class="money"><span>₹</span><input id="h-hra" inputmode="numeric" value="2,40,000"></div></div>
+            </div>
+            <div class="field"><label for="h-rent">Rent paid <em>(per year)</em></label><div class="money"><span>₹</span><input id="h-rent" inputmode="numeric" value="2,16,000"></div></div>
+            <div class="field"><label>Where do you live?</label>
+              <div class="seg" id="h-city"><button type="button" aria-pressed="true" data-v="metro">One of the 8 cities (50%)</button><button type="button" aria-pressed="false" data-v="other">Any other city (40%)</button></div>
+              <span class="hint">50% applies in Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad (Income-tax Rules, 2026).</span>
+            </div>
+            <p class="fine">HRA exemption is available only under the old tax regime. Rent above ₹1 lakh a year needs your landlord's PAN.</p>
+          </div>
+          <div class="result-card" aria-live="polite">
+            <div class="res-label">Tax-free HRA</div>
+            <div class="res-big num" id="h-exempt">₹0</div>
+            <div class="res-sub" id="h-sub"></div>
+            <div class="res-rows" id="h-rows"></div>
+            <div class="res-cta"><button type="button" class="btn btn-white" id="hraToTax">Use this in the tax calculator <svg><use href="#i-arrow"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="section how">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">How it works</span>
+        <h2>From first call to certificate, without office visits</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-step"><div class="how-num"><svg><use href="#i-phone"/></svg></div><h3>Free consultation</h3><p>Tell us about your business. We recommend the right structure and give you a clear quote.</p></div>
+        <div class="how-step"><div class="how-num"><svg><use href="#i-upload"/></svg></div><h3>Share documents</h3><p>Send PAN, Aadhaar and address proof on WhatsApp or email. We'll check everything first.</p></div>
+        <div class="how-step"><div class="how-num"><svg><use href="#i-file"/></svg></div><h3>We file for you</h3><p>Your expert drafts and submits every form on the government portal and keeps you updated.</p></div>
+        <div class="how-step"><div class="how-num"><svg><use href="#i-award"/></svg></div><h3>Get certified</h3><p>Receive your certificate, plus reminders for every deadline that follows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY ================= -->
+  <section class="section">
+    <div class="wrap why-grid">
+      <div class="why-left">
+        <span class="eyebrow">Why AdviseBrain</span>
+        <h2>More than filings. A partner that keeps you compliant.</h2>
+        <p class="lead">We handle accounting, tax, audits and payroll with care, so you can focus on growing the business.</p>
+        <div class="call-card">
+          <span class="ci"><svg><use href="#i-phone"/></svg></span>
+          <div><small>Talk to an expert now</small><a href="tel:+919220347573" class="num">+91 92203 47573</a></div>
+        </div>
+      </div>
+      <div class="feat-grid">
+        <div class="feat"><div class="fi"><svg><use href="#i-user"/></svg></div><h3>One dedicated expert</h3><p>A single point of contact who knows your business and answers your questions, not a call-centre queue.</p></div>
+        <div class="feat"><div class="fi"><svg><use href="#i-tag"/></svg></div><h3>Clear, upfront pricing</h3><p>Our fee and the government fee shown separately before you pay. No surprise charges later.</p></div>
+        <div class="feat"><div class="fi"><svg><use href="#i-bell"/></svg></div><h3>Never miss a deadline</h3><p>GST, TDS, ITR and ROC due dates tracked for you, with reminders well before penalties kick in.</p></div>
+        <div class="feat"><div class="fi"><svg><use href="#i-shield"/></svg></div><h3>Your data, kept private</h3><p>Documents are shared only with your expert and used only for your filings.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACCOUNTING BAND ================= -->
+  <section class="section band">
+    <div class="wrap band-grid">
+      <div>
+        <span class="eyebrow">Accounting &amp; bookkeeping</span>
+        <h2 style="margin:14px 0 16px">Need reliable accounting? Get your books done every month.</h2>
+        <p class="lead">Complete accounting for growing businesses, so you always know where your money is and stay audit-ready all year.</p>
+        <ul class="band-list">
+          <li><svg><use href="#i-check-circle"/></svg>Monthly bookkeeping &amp; reconciliation</li>
+          <li><svg><use href="#i-check-circle"/></svg>GST &amp; TDS computation</li>
+          <li><svg><use href="#i-check-circle"/></svg>Payroll, EPF &amp; ESIC</li>
+          <li><svg><use href="#i-check-circle"/></svg>Audit support &amp; tax planning</li>
+        </ul>
+        <div class="band-actions">
+          <a href="#contact" class="btn btn-gold">Talk to an accountant <svg><use href="#i-arrow"/></svg></a>
+          <a href="tel:+919220347573" class="btn btn-ghost"><svg><use href="#i-phone"/></svg><span class="num">92203 47573</span></a>
+        </div>
+      </div>
+      <div class="books" aria-hidden="true">
+        <div class="books-head">
+          <div><small>Monthly summary · November</small><strong>Sharma Foods Pvt Ltd</strong></div>
+          <span class="chip">Books closed</span>
+        </div>
+        <div class="bars">
+          <i style="height:46%"></i><i style="height:58%"></i><i style="height:52%"></i><i style="height:67%"></i><i style="height:74%"></i><i class="on" style="height:88%"></i>
+        </div>
+        <div class="bar-labels"><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
+        <div class="ledger num">
+          <div><span>Revenue</span><span data-count="842500" data-rupee>₹8,42,500</span></div>
+          <div><span>Expenses</span><span data-count="516200" data-rupee>₹5,16,200</span></div>
+          <div><span>GST payable</span><span data-count="46380" data-rupee>₹46,380</span></div>
+          <div class="total"><span>Net profit</span><span data-count="326300" data-rupee>₹3,26,300</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPLIANCE CALENDAR ================= -->
+  <section class="section" id="calendar">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Compliance calendar</span>
+        <h2>Every due date, in one place</h2>
+        <p class="lead">GST, TDS, income tax, payroll and ROC deadlines for the next four months. Updated automatically, so you always see what's next.</p>
+      </div>
+      <div class="cal-grid">
+        <div>
+          <div class="cal-filters" id="calFilters" role="group" aria-label="Filter due dates"></div>
+          <div class="cal-list" id="calList" aria-live="polite"></div>
+        </div>
+        <aside class="remind">
+          <div class="ri"><svg><use href="#i-bell"/></svg></div>
+          <h3>Never pay a late fee again</h3>
+          <p>Tell us which returns you file and your expert will remind you on WhatsApp before every due date.</p>
+          <ul>
+            <li><svg><use href="#i-check-circle"/></svg>Reminders 3 days before each deadline</li>
+            <li><svg><use href="#i-check-circle"/></svg>We prepare and file for you</li>
+            <li><svg><use href="#i-check-circle"/></svg>Covers GST, TDS, ITR, PF/ESI and ROC</li>
+          </ul>
+          <a href="#contact" class="btn btn-white" style="width:100%">Set up reminders <svg><use href="#i-arrow"/></svg></a>
+          <p class="fine">Statutory due dates. If CBDT, CBIC or MCA extend a deadline, we'll update you.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DOCUMENT CHECKLIST ================= -->
+  <section class="section checklist" id="checklist">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Document checklist</span>
+        <h2>Know exactly what to keep ready</h2>
+        <p class="lead">Pick a service to see the documents you'll need. Tick off what you already have, then share the list or send it to your expert.</p>
+      </div>
+      <div class="ck-grid">
+        <div class="ck-services" id="ckServices" role="group" aria-label="Choose a service"></div>
+        <div class="ck-card" aria-live="polite">
+          <div class="ck-top">
+            <div><h3 id="ckTitle"></h3><p id="ckSub"></p></div>
+            <span class="ck-count num" id="ckCount"></span>
+          </div>
+          <div class="progress"><i id="ckBar" style="width:0%"></i></div>
+          <ul class="ck-list" id="ckList"></ul>
+          <div class="ck-actions">
+            <a class="btn btn-wa" id="ckShare" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Share checklist on WhatsApp</a>
+            <a class="btn btn-ghost" href="#contact">Have an expert review my documents</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Client stories</span>
+        <h2>Trusted by founders across India</h2>
+      </div>
+      <div class="t-grid">
+        <figure class="tcard" style="margin:0">
+          <div class="stars" aria-label="5 out of 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <blockquote>“I was struggling to get my GST registration done due to multiple document issues. The team handled everything smoothly and quickly, with transparent communication.”</blockquote>
+          <footer><span class="avatar">RV</span><div><strong>Ramesh Verma</strong><small>GST registration</small></div></footer>
+        </figure>
+        <figure class="tcard" style="margin:0">
+          <div class="stars" aria-label="5 out of 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <blockquote>“Filing income tax returns used to be a nightmare until I found this service. They made the process stress-free. Highly recommended for reliable tax filing.”</blockquote>
+          <footer><span class="avatar" style="background:var(--brand-50);color:var(--brand-700)">PI</span><div><strong>Priya Iyer</strong><small>Income tax return</small></div></footer>
+        </figure>
+        <figure class="tcard" style="margin:0">
+          <div class="stars" aria-label="5 out of 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <blockquote>“From documentation to loan approval, everything was taken care of with precision. I was able to expand my business without hassle.”</blockquote>
+          <footer><span class="avatar">AM</span><div><strong>Aditya Mehta</strong><small>Business loan</small></div></footer>
+        </figure>
+        <figure class="tcard" style="margin:0">
+          <div class="stars" aria-label="5 out of 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <blockquote>“Getting FSSAI registration for my food startup was a breeze. The team was responsive and knowledgeable, and I got my license without delays.”</blockquote>
+          <footer><span class="avatar" style="background:var(--brand-50);color:var(--brand-700)">SK</span><div><strong>Sneha Kulkarni</strong><small>FSSAI registration</small></div></footer>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESOURCES ================= -->
+  <section class="section" id="resources" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head" style="flex-direction:row;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span class="eyebrow">Guides &amp; resources</span>
+          <h2>Straight answers on costs and compliance</h2>
+        </div>
+        <a href="#" class="link-arrow">View all guides <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="res-grid">
+        <a href="#" class="post">
+          <div class="cover c1"><span class="cat">Business setup</span><span class="big">Pvt Ltd<br>vs LLP</span></div>
+          <div class="post-body"><small class="num">6 June 2026 · 6 min read</small><h3>Private Limited Company vs LLP: which is better in 2026?</h3><span class="link-arrow">Read guide <svg><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a href="#" class="post">
+          <div class="cover c2"><span class="cat">GST</span><span class="big">Document<br>checklist</span></div>
+          <div class="post-body"><small class="num">31 May 2026 · 5 min read</small><h3>GST registration documents required in 2026: complete checklist</h3><span class="link-arrow">Read guide <svg><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a href="#" class="post">
+          <div class="cover c3"><span class="cat">Pricing</span><span class="big">GST filing<br>charges</span></div>
+          <div class="post-body"><small class="num">23 May 2026 · 4 min read</small><h3>GST return filing charges in India (2026): monthly cost explained</h3><span class="link-arrow">Read guide <svg><use href="#i-arrow"/></svg></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap faq-grid">
+      <div class="section-head" style="margin:0">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions founders ask us most</h2>
+        <p class="lead">Can't find your answer? <a href="#contact" style="color:var(--brand-700);font-weight:600;text-decoration:underline;text-underline-offset:3px">Ask an expert</a>. It's free.</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Private Limited Company or LLP: which should I choose?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
+          <p>A Private Limited Company suits founders who plan to raise investment or offer equity to employees. An LLP has lighter compliance and lower running costs, which often fits professional firms and small partnerships. We'll recommend the right one on your free call.</p>
+        </details>
+        <details>
+          <summary>What documents do I need for GST registration?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
+          <p>Usually PAN and Aadhaar of the owner or partners, a photograph, proof of business address (rent agreement or electricity bill with NOC) and bank account details. Companies and LLPs also need their incorporation certificate.</p>
+        </details>
+        <details>
+          <summary>How long does company registration take?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
+          <p>Typically 7–15 working days, depending on name approval and MCA processing times. Your expert will share a timeline at the start and update you at every step.</p>
+        </details>
+        <details>
+          <summary>Do I need to visit your office?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
+          <p>No. The whole process is online. Share documents over WhatsApp or email and we file on the government portals for you.</p>
+        </details>
+        <details>
+          <summary>Are there any hidden charges?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary>
+          <p>No. Your quote lists our professional fee and the government fee separately, before you pay anything.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow">Free consultation</span>
+        <h2 style="margin:14px 0 16px">Talk to an expert about your business</h2>
+        <p class="lead">Tell us what you need and a qualified expert will call you back with advice and a clear quote. No obligation.</p>
+        <div class="contact-info">
+          <a class="ci-row" href="tel:+919220347573"><span class="ic"><svg><use href="#i-phone"/></svg></span><div><small>Call us</small><strong class="num">+91 92203 47573</strong></div></a>
+          <a class="ci-row" href="mailto:support@theadvisebrain.com"><span class="ic"><svg><use href="#i-mail"/></svg></span><div><small>Email</small><strong>support@theadvisebrain.com</strong></div></a>
+          <div class="ci-row"><span class="ic"><svg><use href="#i-clock"/></svg></span><div><small>Office hours</small><strong>Mon–Sun, 10 AM – 7 PM</strong></div></div>
+        </div>
+      </div>
+
+      <form class="quote" id="quoteForm" novalidate>
+        <h3>Request a free quote</h3>
+        <p class="sub">Takes less than a minute.</p>
+        <div class="field"><label for="fn">Full name</label><input id="fn" name="name" autocomplete="name" placeholder="Your name" required></div>
+        <div class="field"><label for="ph">Phone</label><div class="phone-in"><span>+91</span><input id="ph" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" required></div></div>
+        <div class="field"><label for="em">Email <em>(optional)</em></label><input id="em" name="email" type="email" autocomplete="email" placeholder="you@company.com"></div>
+        <div class="field"><label for="st">State</label>
+          <select id="st" name="state" required>
+            <option value="">Select state</option>
+            <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Other / Union Territory</option>
+          </select>
+        </div>
+        <div class="field full"><label for="sv">What do you need help with?</label>
+          <select id="sv" name="service">
+            <option>Company / LLP registration</option><option>GST registration or filing</option><option>Income tax return</option><option>Annual compliance</option><option>Trademark or other registration</option><option>Accounting &amp; bookkeeping</option><option>Business or personal loan</option><option>Something else</option>
+          </select>
+        </div>
+        <div class="field full"><label for="msg">Anything else we should know? <em>(optional)</em></label><textarea id="msg" name="message" placeholder="E.g. I'm starting a food business in Pune with one partner…"></textarea></div>
+        <button type="submit" class="btn btn-primary">Get my free consultation <svg><use href="#i-arrow"/></svg></button>
+        <div class="form-ok" id="formOk" role="status">Preview only: this form isn't connected yet, so nothing was sent. On the live site, this is where the visitor gets a confirmation.</div>
+        <p class="form-note"><svg><use href="#i-shield"/></svg>Your details are private and never shared.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a href="#" class="logo"><span class="logo-mark"><svg><use href="#i-logo"/></svg></span><span>Advise<b>Brain</b></span></a>
+        <p>Expert GST, tax, registration and compliance services for Indian entrepreneurs and small businesses.</p>
+        <div class="f-contact">
+          <a href="tel:+919220347573" class="num">+91 92203 47573</a>
+          <a href="mailto:support@theadvisebrain.com">support@theadvisebrain.com</a>
+        </div>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div class="f-col"><h4>Start a business</h4><ul>
+        <li><a href="#">Sole Proprietorship</a></li><li><a href="#">Partnership Firm</a></li><li><a href="#">Limited Liability Partnership</a></li><li><a href="#">Private Limited Company</a></li><li><a href="#">One Person Company</a></li><li><a href="#">AOP / BOI / HUF</a></li></ul></div>
+      <div class="f-col"><h4>Registrations</h4><ul>
+        <li><a href="#">GST Registration</a></li><li><a href="#">MSME Registration</a></li><li><a href="#">FSSAI Registration</a></li><li><a href="#">Shop &amp; Establishment</a></li><li><a href="#">Trademark Registration</a></li><li><a href="#">Patent Registration</a></li><li><a href="#">RERA · FCRA · Society</a></li><li><a href="#">Drug License</a></li></ul></div>
+      <div class="f-col"><h4>Tax &amp; compliance</h4><ul>
+        <li><a href="#">GST Filing</a></li><li><a href="#">Income Tax Return</a></li><li><a href="#">TDS &amp; TCS Returns</a></li><li><a href="#">ESIC / EPF Returns</a></li><li><a href="#">Company Compliance</a></li><li><a href="#">LLP Compliance</a></li><li><a href="#">SEBI &amp; FCRA Compliance</a></li></ul></div>
+      <div class="f-col"><h4>Loans</h4><ul>
+        <li><a href="#">Business Loan</a></li><li><a href="#">Personal Loan</a></li><li><a href="#">Home Loan</a></li><li><a href="#">Loan Against Property</a></li><li><a href="#">Education Loan</a></li><li><a href="#">Gold Loan</a></li></ul></div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="yr">2026</span> AdviseBrain Private Limited. All rights reserved.</span>
+      <span>Privacy policy · Terms of service · Refund policy</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Review-only design-options panel: remove before launch -->
+<div class="studio" id="studio">
+  <div class="studio-panel" id="studioPanel" role="dialog" aria-label="Design options" hidden>
+    <div class="studio-head"><strong>Design options</strong><span>Review only</span></div>
+    <div class="studio-label"><span>Colour palette</span><span id="palCount"></span></div>
+    <div class="studio-grid" role="radiogroup" aria-label="Colour palette" id="palGrid"></div>
+    <div class="studio-label"><span>Font</span></div>
+    <div class="studio-grid" role="radiogroup" aria-label="Font" id="fontGrid"></div>
+    <div class="studio-nav">
+      <button type="button" id="prevPal">← Previous palette</button>
+      <button type="button" id="nextPal">Next palette →</button>
+    </div>
+  </div>
+  <button type="button" class="studio-toggle" id="studioToggle" aria-expanded="false" aria-controls="studioPanel">
+    <span class="sw" id="studioSw"></span>
+    <span class="txt"><small>Design options</small><b id="studioName">Trust Blue · Jakarta</b></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
+</div>
+
+<a class="wa" href="#" aria-label="Chat with us on WhatsApp"><svg><use href="#i-wa"/></svg><span>Chat with us</span></a>
+
+<script>
+  // ---------- Service catalogue (prices are placeholders, confirm before launch) ----------
+  const ICON = { building:'i-building', users:'i-users', user:'i-user', briefcase:'i-briefcase', receipt:'i-receipt', file:'i-file', shield:'i-shield', award:'i-award', bank:'i-bank', chart:'i-chart', tag:'i-tag' };
+  const CATS = [
+    { id:'start', label:'Start a business', items:[
+      { t:'Private Limited Company', i:'building', badge:'Most popular', d:'Best for startups planning to raise funding or add co-founders.', pts:['Name approval & reservation','MOA & AOA drafting','Incorporation on MCA, with PAN & TAN'], p:'6,999' },
+      { t:'Limited Liability Partnership', i:'users', d:'Limited liability with lighter compliance than a company.', pts:['DSC for designated partners','LLP name reservation','LLP agreement & certificate'], p:'5,999' },
+      { t:'One Person Company', i:'user', d:'A company with a single owner and limited liability.', pts:['Digital Signature Certificate','MOA & AOA drafting','Certificate of Incorporation'], p:'5,999' },
+      { t:'Partnership Firm', i:'briefcase', d:'A simple structure for two or more people running a business together.', pts:['Partnership deed drafting','Filing with the Registrar of Firms','Registration certificate'], p:'4,999' },
+      { t:'Sole Proprietorship', i:'user', d:'The quickest way for a single founder to start trading.', pts:['GST or MSME-based registration','Current account documentation','Business name setup'], p:'1,499' },
+      { t:'AOP / BOI / HUF', i:'users', d:'Register an association, body of individuals or Hindu Undivided Family.', pts:['PAN application','Deed drafting','Tax registration'], p:'2,999' },
+    ]},
+    { id:'reg', label:'Registrations', items:[
+      { t:'GST Registration', i:'receipt', badge:'Most popular', d:'Get your GSTIN to invoice clients and claim input tax credit.', pts:['Document check before filing','Application on GST portal','GSTIN & certificate'], p:'999' },
+      { t:'MSME (Udyam) Registration', i:'award', d:'Unlock MSME benefits, cheaper credit and government schemes.', pts:['Udyam application','Classification guidance','Udyam certificate'], p:'499' },
+      { t:'FSSAI Registration', i:'shield', d:'Mandatory food license for restaurants, cloud kitchens and food brands.', pts:['Basic, State or Central license','Application & follow-up','FSSAI license certificate'], p:'1,499' },
+      { t:'Trademark Registration', i:'tag', d:'Protect your brand name and logo across India.', pts:['Trademark search','Application on IP India','Status tracking & replies'], p:'4,999' },
+      { t:'Shop & Establishment', i:'building', d:'State-level license for shops, offices and commercial premises.', pts:['State-specific application','Document preparation','Registration certificate'], p:'1,999' },
+      { t:'Patent, RERA, FCRA & more', i:'file', d:'Specialised registrations including Patent, RERA, FCRA, Society and Drug License.', pts:['Eligibility assessment','End-to-end filing','Expert-led follow-up'], p:null },
+    ]},
+    { id:'tax', label:'Tax & returns', items:[
+      { t:'GST Return Filing', i:'receipt', badge:'Monthly plan', d:'GSTR-1 and GSTR-3B filed on time, every time.', pts:['Sales & purchase reconciliation','Input tax credit matching','Deadline reminders'], p:'799', per:'/month' },
+      { t:'Income Tax Return', i:'file', d:'ITR filing for salaried people, professionals and businesses.', pts:['Right ITR form selected','Deductions to reduce your tax','Refund tracking'], p:'999' },
+      { t:'TDS & TCS Returns', i:'chart', d:'Quarterly TDS and TCS returns with challan reconciliation.', pts:['Form 24Q / 26Q / 27EQ','Challan matching','Form 16 / 16A generation'], p:'1,499', per:'/quarter' },
+      { t:'ESIC & EPF Returns', i:'users', d:'Monthly payroll compliance for your employees.', pts:['Employee registration','Monthly return filing','Challan generation'], p:'999', per:'/month' },
+    ]},
+    { id:'comp', label:'Compliance', items:[
+      { t:'Private Limited Compliance', i:'building', badge:'Annual plan', d:'All annual ROC filings and board compliance for your company.', pts:['AOC-4 & MGT-7 filing','Director KYC','Statutory registers'], p:'9,999', per:'/year' },
+      { t:'LLP Annual Compliance', i:'users', d:'Stay in good standing with the Registrar every year.', pts:['Form 8 & Form 11','ITR for the LLP','Partner KYC'], p:'5,999', per:'/year' },
+      { t:'Director Appointment / Resignation', i:'user', d:'Add or remove directors with the right MCA filings.', pts:['Board resolution drafting','DIR-12 filing','Updated records'], p:'2,999' },
+      { t:'Increase in Share Capital', i:'chart', d:'Raise your authorised capital ahead of new investment.', pts:['EGM resolution','SH-7 filing','Updated MOA'], p:'3,999' },
+      { t:'Share Transfer', i:'briefcase', d:'Transfer shares between shareholders with proper documentation.', pts:['SH-4 transfer deed','Stamp duty guidance','Register updates'], p:'3,499' },
+      { t:'OPC to Private Limited', i:'award', d:'Convert your One Person Company as your business grows.', pts:['Eligibility check','Conversion filings','New incorporation certificate'], p:'9,999' },
+    ]},
+    { id:'loans', label:'Loans', items:[
+      { t:'Business Loan', i:'bank', badge:'Free check', d:'Working capital or expansion funding for growing businesses.', pts:['Free eligibility check','Documentation support','Lender comparison'], p:null },
+      { t:'Loan Against Property', i:'building', d:'Unlock funds against residential or commercial property.', pts:['Valuation guidance','Documentation support','Lender comparison'], p:null },
+      { t:'Home Loan', i:'building', d:'Find a home loan that fits your income and plans.', pts:['Eligibility check','Paperwork help','Lender comparison'], p:null },
+      { t:'Personal Loan', i:'user', d:'Quick personal funding with guidance on terms.', pts:['Eligibility check','Documentation support','Lender comparison'], p:null },
+      { t:'Education Loan', i:'award', d:'Fund higher education in India or abroad.', pts:['Course & lender guidance','Documentation support','Application tracking'], p:null },
+      { t:'Gold Loan', i:'tag', d:'Short-term funding against gold jewellery.', pts:['Lender guidance','Documentation support','Fast processing'], p:null },
+    ]},
+  ];
+
+  const tabsEl = document.getElementById('tabs');
+  const panelsEl = document.getElementById('panels');
+  const svg = id => `<svg><use href="#${id}"/></svg>`;
+
+  CATS.forEach((c, idx) => {
+    const b = document.createElement('button');
+    b.className = 'tab'; b.type = 'button'; b.role = 'tab';
+    b.id = 'tab-' + c.id; b.setAttribute('aria-controls', 'panel-' + c.id);
+    b.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    b.tabIndex = idx === 0 ? 0 : -1;
+    b.textContent = c.label;
+    tabsEl.appendChild(b);
+
+    const p = document.createElement('div');
+    p.className = 'svc-panel'; p.id = 'panel-' + c.id; p.role = 'tabpanel';
+    p.setAttribute('aria-labelledby', b.id);
+    if (idx !== 0) p.hidden = true;
+    p.innerHTML = `<div class="svc-grid">${c.items.map((s, j) => `
+      <article class="svc" style="--i:${j}">
+        <div class="svc-top"><div class="svc-ico">${svg(ICON[s.i])}</div>${s.badge ? `<span class="badge">${s.badge}</span>` : ''}</div>
+        <h3>${s.t}</h3>
+        <p>${s.d}</p>
+        <ul>${s.pts.map(x => `<li>${svg('i-check')}${x}</li>`).join('')}</ul>
+        <div class="svc-foot">
+          <div class="price">${s.p ? `<small>Starting at</small><b class="num">₹${s.p}${s.per ? `<em>${s.per}</em>` : ''}</b>` : `<small>Pricing</small><b style="font-size:16px">${c.id === 'loans' ? 'Free eligibility check' : 'Custom quote'}</b>`}</div>
+          <a href="#contact" class="link-arrow">Get started ${svg('i-arrow')}</a>
+        </div>
+      </article>`).join('')}</div>`;
+    panelsEl.appendChild(p);
+  });
+
+  const tabs = [...tabsEl.querySelectorAll('.tab')];
+  function select(t){
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    const panel = document.getElementById(t.getAttribute('aria-controls'));
+    panel.classList.remove('anim'); void panel.offsetWidth; panel.classList.add('anim');
+    t.focus({preventScroll:true});
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+      if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+    });
+  });
+
+  // Any link with data-tab opens that services tab
+  document.querySelectorAll('[data-tab]').forEach(a => a.addEventListener('click', () => select(document.getElementById('tab-' + a.dataset.tab))));
+
+  // ---------- Header + mobile menu ----------
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => { const open = menu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
+
+  // ---------- Form (demo only) ----------
+  const form = document.getElementById('quoteForm');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll('[required]')].find(el => !el.value.trim());
+    if (bad) { bad.focus(); (bad.closest('.phone-in') || bad).style.borderColor = '#C2410C'; return; }
+    document.getElementById('formOk').style.display = 'block';
+    form.querySelector('button[type=submit]').disabled = true;
+  });
+  form.addEventListener('input', e => { const el = e.target.closest('.phone-in') || e.target; el.style.borderColor = ''; });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // =====================================================================
+  //  Shared helpers
+  // =====================================================================
+  const $ = id => document.getElementById(id);
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const inr2 = n => '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const num = el => Number(String(el.value).replace(/[^\d.]/g, '')) || 0;
+  const jump = sel => document.querySelector(sel).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const pressed = (group, v) => group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  const segValue = group => (group.querySelector('button[aria-pressed="true"]') || {}).dataset?.v;
+
+  // Motion helpers (no-ops when the visitor prefers reduced motion)
+  const MOTION = document.documentElement.classList.contains('motion');
+  function tween(el, to, fmt, dur = 550){
+    const from = el._v ?? 0; el._v = to;
+    cancelAnimationFrame(el._raf);
+    if (!MOTION || from === to){ el.textContent = fmt(to); return; }
+    const t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / dur), k = 1 - Math.pow(1 - p, 3); el.textContent = fmt(from + (to - from) * k); if (p < 1) el._raf = requestAnimationFrame(step); };
+    el._raf = requestAnimationFrame(step);
+  }
+  function countUp(el, to, fmt, dur = 1600){
+    if (!MOTION){ el.textContent = fmt(to); return; }
+    const t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / dur), k = p === 1 ? 1 : 1 - Math.pow(2, -10 * p); el.textContent = fmt(to * k); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  // Format rupee inputs with Indian commas as you type
+  function moneyField(el, cb){
+    el.addEventListener('input', () => {
+      const d = el.value.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '').slice(0, 11);
+      el.value = d ? Number(d).toLocaleString('en-IN') : '';
+      cb();
+    });
+  }
+  function seg(group, cb){
+    group.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pressed(group, b.dataset.v); cb(b.dataset.v); });
+  }
+  function linkRange(input, range, cb, isMoney){
+    range.addEventListener('input', () => { input.value = isMoney ? Number(range.value).toLocaleString('en-IN') : range.value; cb(); });
+    const sync = () => { range.value = num(input); cb(); };
+    if (isMoney) moneyField(input, sync); else input.addEventListener('input', sync);
+  }
+
+  // Generic tab switcher (tools)
+  function tabSet(listEl){
+    const btns = [...listEl.querySelectorAll('[role="tab"]')];
+    const show = t => {
+      btns.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; });
+      setTimeout(() => dispatchEvent(new Event('scroll')), 30); // let the reveal backup see newly shown cards
+    };
+    btns.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { const n = btns[(i + 1) % btns.length]; show(n); n.focus(); }
+        if (e.key === 'ArrowLeft') { const n = btns[(i - 1 + btns.length) % btns.length]; show(n); n.focus(); }
+      });
+    });
+    return id => show($(id));
+  }
+  const openTool = tabSet($('toolTabs'));
+
+  // =====================================================================
+  //  Income tax calculator (FY 2026-27, resident individuals)
+  // =====================================================================
+  const NEW_SLABS = [[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
+  const slabTax = (inc, slabs) => { let t = 0, prev = 0; for (const [lim, r] of slabs){ if (inc > prev) t += (Math.min(inc, lim) - prev) * r; prev = lim; if (inc <= lim) break; } return t; };
+  const surRate = (ti, regime) => ti > 5e7 ? (regime === 'new' ? .25 : .37) : ti > 2e7 ? .25 : ti > 1e7 ? .15 : ti > 5e6 ? .10 : 0;
+
+  function computeTax(regime, o){
+    const std = o.salaried ? Math.min(regime === 'new' ? 75000 : 50000, o.income) : 0;
+    const ded = regime === 'old' ? o.ded : 0;
+    const taxable = Math.max(0, o.income + o.other - std - ded);
+    const ex = o.age === '80' ? 500000 : o.age === '60' ? 300000 : 250000;
+    const slabs = regime === 'new' ? NEW_SLABS : [[ex,0],[500000,.05],[1000000,.20],[Infinity,.30]];
+    const base = slabTax(taxable, slabs);
+    let rebate = 0;
+    if (regime === 'new'){
+      if (taxable <= 1200000) rebate = Math.min(base, 60000);
+      else if (base > taxable - 1200000) rebate = base - (taxable - 1200000); // marginal relief
+    } else if (taxable <= 500000) rebate = Math.min(base, 12500);
+    const net = base - rebate;
+    const surcharge = net * surRate(taxable, regime);
+    const cess = (net + surcharge) * .04;
+    const total = Math.round((net + surcharge + cess) / 10) * 10;
+    return { std, ded, taxable, base, rebate, surcharge, cess, total };
+  }
+
+  const tx = { income:$('tx-income'), other:$('tx-other'), sal:$('tx-sal'), age:$('tx-age'), c80:$('tx-80c'), d80:$('tx-80d'), home:$('tx-home'), hra:$('tx-hra') };
+  function renderTax(){
+    const ded = Math.min(num(tx.c80), 150000) + Math.min(num(tx.d80), 100000) + Math.min(num(tx.home), 200000) + num(tx.hra);
+    const o = { income:num(tx.income), other:num(tx.other), salaried:tx.sal.checked, age:segValue(tx.age), ded };
+    const n = computeTax('new', o), d = computeTax('old', o);
+    tween($('tx-new'), n.total, inr); tween($('tx-old'), d.total, inr);
+    $('tx-new-m').textContent = inr(n.total / 12) + ' a month'; $('tx-old-m').textContent = inr(d.total / 12) + ' a month';
+    $('rg-new').classList.toggle('best', n.total < d.total); $('rg-old').classList.toggle('best', d.total < n.total);
+    const diff = Math.abs(n.total - d.total);
+    $('tx-save').querySelector('span').textContent = n.total === d.total
+      ? (n.total === 0 ? 'No tax to pay under either regime.' : 'Both regimes cost you the same.')
+      : `The ${n.total < d.total ? 'new' : 'old'} regime saves you ${inr(diff)} a year.`;
+    const gross = o.income + o.other;
+    const row = (label, a, b, cls='') => `<tr class="${cls}"><td>${label}</td><td>${a}</td><td>${b}</td></tr>`;
+    const neg = v => v ? '− ' + inr(v) : '₹0';
+    $('tx-rows').innerHTML =
+      row('Gross income', inr(gross), inr(gross)) +
+      row('Standard deduction', neg(n.std), neg(d.std)) +
+      row('Other deductions', '—', neg(d.ded)) +
+      row('Taxable income', inr(n.taxable), inr(d.taxable)) +
+      row('Tax on slabs', inr(n.base), inr(d.base)) +
+      row('Rebate / relief', neg(n.rebate), neg(d.rebate)) +
+      (n.surcharge || d.surcharge ? row('Surcharge', inr(n.surcharge), inr(d.surcharge)) : '') +
+      row('Cess (4%)', inr(n.cess), inr(d.cess)) +
+      row('Total tax', inr(n.total), inr(d.total), 'total') +
+      row('Effective rate', gross ? (n.total / gross * 100).toFixed(1) + '%' : '0%', gross ? (d.total / gross * 100).toFixed(1) + '%' : '0%');
+  }
+  linkRange(tx.income, $('tx-income-r'), renderTax, true);
+  [tx.other, tx.c80, tx.d80, tx.home, tx.hra].forEach(el => moneyField(el, renderTax));
+  tx.sal.addEventListener('change', renderTax);
+  seg(tx.age, renderTax);
+  $('toHra').addEventListener('click', () => openTool('tt-hra'));
+  renderTax();
+
+  // =====================================================================
+  //  GST calculator
+  // =====================================================================
+  const g = { amt:$('g-amt'), mode:$('g-mode'), rate:$('g-rate'), custom:$('g-custom'), supply:$('g-supply') };
+  function gstRate(){ const c = parseFloat(g.custom.value); return g.custom.value.trim() && !isNaN(c) ? Math.min(c, 100) : Number(segValue(g.rate) || 0); }
+  function renderGst(){
+    const amt = num(g.amt), rate = gstRate(), add = segValue(g.mode) === 'add', intra = segValue(g.supply) === 'intra';
+    const net = add ? amt : amt * 100 / (100 + rate);
+    const tax = add ? amt * rate / 100 : amt - net;
+    const total = net + tax;
+    const rs = +(rate / 2).toFixed(3);
+    tween($('g-total'), total, inr2);
+    $('g-sub').textContent = `Includes ${inr2(tax)} GST at ${rate}%`;
+    $('g-rows').innerHTML =
+      `<div><span>Amount before GST</span><span>${inr2(net)}</span></div>` +
+      (intra
+        ? `<div><span>CGST (${rs}%)</span><span>${inr2(tax / 2)}</span></div><div><span>SGST / UTGST (${rs}%)</span><span>${inr2(tax / 2)}</span></div>`
+        : `<div><span>IGST (${rate}%)</span><span>${inr2(tax)}</span></div>`) +
+      `<div class="total"><span>Total</span><span>${inr2(total)}</span></div>`;
+  }
+  moneyField(g.amt, renderGst);
+  seg(g.mode, renderGst); seg(g.supply, renderGst);
+  seg(g.rate, () => { g.custom.value = ''; renderGst(); });
+  g.custom.addEventListener('input', () => { g.custom.value = g.custom.value.replace(/[^\d.]/g, ''); if (g.custom.value) pressed(g.rate, null); else pressed(g.rate, '18'); renderGst(); });
+  renderGst();
+
+  // =====================================================================
+  //  Loan EMI calculator
+  // =====================================================================
+  const e = { amt:$('e-amt'), rate:$('e-rate'), yrs:$('e-yrs') };
+  function renderEmi(){
+    const P = num(e.amt), yrs = Math.max(1, Math.min(40, Math.round(num(e.yrs)) || 1)), n = yrs * 12, r = num(e.rate) / 1200;
+    const emi = P ? (r ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n) : 0;
+    const total = emi * n, interest = Math.max(0, total - P);
+    tween($('e-emi'), emi, inr);
+    $('e-sub').textContent = `for ${n} months at ${num(e.rate)}% a year`;
+    const pp = total ? P / total * 100 : 100;
+    $('e-bar-p').style.width = pp + '%'; $('e-bar-i').style.width = (100 - pp) + '%';
+    $('e-rows').innerHTML =
+      `<div><span>Principal</span><span>${inr(P)}</span></div>` +
+      `<div><span>Total interest</span><span>${inr(interest)}</span></div>` +
+      `<div class="total"><span>Total payable</span><span>${inr(total)}</span></div>`;
+  }
+  linkRange(e.amt, $('e-amt-r'), renderEmi, true);
+  linkRange(e.rate, $('e-rate-r'), renderEmi, false);
+  linkRange(e.yrs, $('e-yrs-r'), renderEmi, false);
+  renderEmi();
+
+  // =====================================================================
+  //  HRA exemption calculator (old regime)
+  // =====================================================================
+  const h = { basic:$('h-basic'), hra:$('h-hra'), rent:$('h-rent'), city:$('h-city') };
+  let hraExempt = 0;
+  function renderHra(){
+    const basic = num(h.basic), hra = num(h.hra), rent = num(h.rent), metro = segValue(h.city) === 'metro';
+    const lim = [
+      { l:'Actual HRA received', v:hra },
+      { l:'Rent paid − 10% of basic', v:Math.max(0, rent - basic * .1) },
+      { l:`${metro ? '50' : '40'}% of basic salary`, v:basic * (metro ? .5 : .4) },
+    ];
+    hraExempt = Math.max(0, Math.min(...lim.map(x => x.v)));
+    const low = lim.findIndex(x => x.v === Math.min(...lim.map(y => y.v)));
+    tween($('h-exempt'), hraExempt, inr);
+    $('h-sub').textContent = `Taxable HRA: ${inr(Math.max(0, hra - hraExempt))} a year`;
+    $('h-rows').innerHTML = '<div style="border:0;padding-bottom:4px"><span>Exemption is the lowest of:</span><span></span></div>' +
+      lim.map((x, i) => `<div class="${i === low ? 'lowest' : ''}"><span>${x.l}</span><span>${inr(x.v)}</span></div>`).join('');
+  }
+  [h.basic, h.hra, h.rent].forEach(el => moneyField(el, renderHra));
+  seg(h.city, renderHra);
+  $('hraToTax').addEventListener('click', () => {
+    tx.hra.value = Math.round(hraExempt).toLocaleString('en-IN');
+    openTool('tt-tax'); renderTax(); jump('#tools');
+  });
+  renderHra();
+
+  // =====================================================================
+  //  Compliance calendar (generated from statutory due-date rules)
+  // =====================================================================
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const MONTH = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const fyLabel = s => `FY ${s}-${String((s + 1) % 100).padStart(2, '0')}`;
+  function buildEvents(from, days){
+    const end = new Date(from); end.setDate(end.getDate() + days);
+    const ev = [];
+    let y = from.getFullYear(), m = from.getMonth();
+    for (let k = 0; k < Math.ceil(days / 28) + 1; k++){
+      const D = d => new Date(y, m, d);
+      const add = (d, cat, title, desc, short) => { const dt = D(d); if (dt >= from && dt <= end) ev.push({ d:dt, cat, title, desc, short }); };
+      const prev = MONTH[(m + 11) % 12];
+      const q = { 0:'Oct–Dec', 3:'Jan–Mar', 6:'Apr–Jun', 9:'Jul–Sep' }[m];
+      const fy = m >= 3 ? y : y - 1;
+      if (m !== 3) add(7, 'TDS', 'TDS & TCS deposit', `Tax deducted or collected in ${prev}`);
+      add(11, 'GST', 'GSTR-1 (monthly filers)', `Sales details for ${prev}`);
+      add(15, 'Payroll', 'PF & ESI payment', `Employee contributions for ${prev}`);
+      add(20, 'GST', 'GSTR-3B (monthly filers)', `Summary return and tax payment for ${prev}`);
+      if (q){
+        add(13, 'GST', 'GSTR-1 (quarterly, QRMP)', `Sales details for ${q}`);
+        add(18, 'GST', 'CMP-08 (composition)', `Tax payment for ${q}`);
+        add(22, 'GST', 'GSTR-3B (quarterly, QRMP)', `For ${q} · due 22nd or 24th, depending on your state`);
+      }
+      switch (m){
+        case 0: add(15, 'TDS', 'TCS return (27EQ)', 'Quarterly statement for Oct–Dec', 'TCS return'); add(31, 'TDS', 'TDS returns (24Q / 26Q)', 'Quarterly statements for Oct–Dec', 'TDS returns'); break;
+        case 2: add(15, 'Income tax', 'Advance tax: final instalment', `Pay 100% of your estimated tax for ${fyLabel(fy)}`, 'Advance tax'); add(31, 'Income tax', 'Revised ITR deadline', `Last date to revise your return for ${fyLabel(fy - 1)}`, 'Revised ITR'); break;
+        case 3: add(30, 'TDS', 'TDS & TCS deposit', 'Tax deducted or collected in March'); break;
+        case 4: add(15, 'TDS', 'TCS return (27EQ)', 'Quarterly statement for Jan–Mar', 'TCS return'); add(30, 'ROC', 'LLP annual return (Form 11)', `For ${fyLabel(fy - 1)}`, 'LLP Form 11'); add(31, 'TDS', 'TDS returns (24Q / 26Q)', 'Quarterly statements for Jan–Mar', 'TDS returns'); break;
+        case 5: add(15, 'Income tax', 'Advance tax: 1st instalment', `Pay 15% of your estimated tax for ${fyLabel(fy)}`, 'Advance tax'); break;
+        case 6: add(15, 'TDS', 'TCS return (27EQ)', 'Quarterly statement for Apr–Jun', 'TCS return'); add(31, 'Income tax', 'ITR filing: ITR-1 & ITR-2', `Returns for ${fyLabel(fy - 1)}`, 'ITR filing'); add(31, 'TDS', 'TDS returns (24Q / 26Q)', 'Quarterly statements for Apr–Jun', 'TDS returns'); break;
+        case 7: add(31, 'Income tax', 'ITR filing: ITR-3 & ITR-4 (non-audit)', `Returns for ${fyLabel(fy - 1)}`, 'ITR-3 & ITR-4'); break;
+        case 8: add(15, 'Income tax', 'Advance tax: 2nd instalment', `Pay 45% of your estimated tax for ${fyLabel(fy)}`, 'Advance tax'); add(30, 'ROC', 'Director KYC (DIR-3 KYC)', 'Annual KYC for every director with a DIN', 'Director KYC'); break;
+        case 9: add(15, 'TDS', 'TCS return (27EQ)', 'Quarterly statement for Jul–Sep', 'TCS return'); add(30, 'ROC', 'AOC-4 & LLP Form 8', `Financial statements for ${fyLabel(fy - 1)}`, 'AOC-4'); add(31, 'Income tax', 'ITR filing: audit cases', `Returns for ${fyLabel(fy - 1)}`, 'Audit ITR'); add(31, 'TDS', 'TDS returns (24Q / 26Q)', 'Quarterly statements for Jul–Sep', 'TDS returns'); break;
+        case 10: add(29, 'ROC', 'MGT-7 annual return', `Company annual return for ${fyLabel(fy - 1)}`, 'MGT-7'); break;
+        case 11: add(15, 'Income tax', 'Advance tax: 3rd instalment', `Pay 75% of your estimated tax for ${fyLabel(fy)}`, 'Advance tax'); add(31, 'Income tax', 'Belated ITR deadline', `Last date to file a late return for ${fyLabel(fy - 1)}`, 'Belated ITR'); add(31, 'GST', 'GSTR-9 & 9C annual return', `Annual GST return for ${fyLabel(fy - 1)}`, 'GSTR-9'); break;
+      }
+      if (++m > 11){ m = 0; y++; }
+    }
+    return ev.sort((a, b) => a.d - b.d || (b.short ? 1 : 0) - (a.short ? 1 : 0));
+  }
+
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const EVENTS = buildEvents(today, 120);
+  const dayDiff = d => Math.round((d - today) / 864e5);
+  const whenText = d => { const n = dayDiff(d); return n === 0 ? 'Due today' : n === 1 ? 'Due tomorrow' : `In ${n} days`; };
+  const CATS_CAL = ['All', 'GST', 'Income tax', 'TDS', 'Payroll', 'ROC'];
+  let calFilter = 'All', calAll = false;
+
+  $('calFilters').innerHTML = CATS_CAL.filter(c => c === 'All' || EVENTS.some(x => x.cat === c)).map(c => `<button type="button" class="chip-btn" data-c="${c}" aria-pressed="${c === 'All'}">${c}<em>${c === 'All' ? EVENTS.length : EVENTS.filter(x => x.cat === c).length}</em></button>`).join('');
+  $('calFilters').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; calFilter = b.dataset.c; calAll = false; $('calFilters').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderCal(); });
+
+  function renderCal(){
+    const list = EVENTS.filter(x => calFilter === 'All' || x.cat === calFilter);
+    const shown = calAll ? list : list.slice(0, 7);
+    $('calList').innerHTML = (shown.length ? shown.map((x, i) => `
+      <div class="cal-item ${dayDiff(x.d) <= 7 ? 'urgent' : ''}" style="--i:${i}">
+        <div class="cal-date"><b>${x.d.getDate()}</b><small>${MON[x.d.getMonth()]}</small></div>
+        <div>
+          <div class="cal-title">${x.title}</div>
+          <div class="cal-desc">${x.desc}</div>
+          <div class="cal-meta"><span class="cat cat-${x.cat.split(' ')[0]}">${x.cat}</span><span class="when">${whenText(x.d)}</span></div>
+        </div>
+        <a class="ics-btn" href="${gcalUrl(x)}" target="_blank" rel="noopener" title="Add to Google Calendar" aria-label="Add ${x.title} to Google Calendar"><svg><use href="#i-cal-plus"/></svg></a>
+      </div>`).join('') : '<div class="cal-empty">No due dates in this category for the next four months.</div>') +
+      (list.length > 7 ? `<div class="cal-more"><button type="button" class="link-arrow" id="calMore">${calAll ? 'Show fewer' : `Show all ${list.length} due dates`} <svg><use href="#i-arrow"/></svg></button></div>` : '');
+    const more = $('calMore'); if (more) more.addEventListener('click', () => { calAll = !calAll; renderCal(); });
+  }
+  // "Add to Google Calendar" link (works everywhere, including hosted previews that block downloads)
+  function gcalUrl(x){
+    const f = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    const next = new Date(x.d); next.setDate(next.getDate() + 1);
+    const p = new URLSearchParams({ action:'TEMPLATE', text:`${x.title} due`, dates:`${f(x.d)}/${f(next)}`, details:`${x.desc}. Need help? Call AdviseBrain on +91 92203 47573.` });
+    return 'https://calendar.google.com/calendar/render?' + p.toString();
+  }
+  renderCal();
+
+  // Deadline bar: next major deadline (annual / quarterly) within 45 days, else next due date
+  (function(){
+    const major = EVENTS.filter(x => x.short && dayDiff(x.d) <= 45);
+    const first = major[0] || EVENTS[0];
+    if (!first) return;
+    const same = (major.length ? major : [first]).filter(x => +x.d === +first.d);
+    const names = [...new Set(same.map(x => x.short || x.title))].join(' & ');
+    const n = dayDiff(first.d);
+    $('deadlineText').innerHTML = `<strong>${names}</strong> due ${first.d.getDate()} ${MON[first.d.getMonth()]} · ${n === 0 ? 'today' : n === 1 ? '1 day left' : n + ' days left'}`;
+  })();
+
+  // =====================================================================
+  //  Document checklist
+  // =====================================================================
+  const CHECKLISTS = [
+    { id:'gst', name:'GST registration', icon:'i-receipt', docs:[
+      ['PAN card', 'Of the business, or the owner for a proprietorship'],
+      ['Aadhaar card', 'Of the owner, partners or directors (linked to mobile)'],
+      ['Passport-size photograph', 'Of the owner, partners or directors'],
+      ['Proof of business address', 'Electricity bill, property tax receipt or rent agreement'],
+      ['NOC from the property owner', 'Only if the premises are rented or shared'],
+      ['Bank account proof', 'Cancelled cheque or recent bank statement'],
+      ['Registration proof of the business', 'Partnership deed, LLP or company incorporation certificate'],
+      ['Authorisation letter or board resolution', 'For the authorised signatory (we draft this)'],
+    ]},
+    { id:'pvt', name:'Private Limited Company', icon:'i-building', docs:[
+      ['PAN & Aadhaar of all directors', 'Self-attested copies'],
+      ['Passport-size photo of each director', 'Recent, clear background'],
+      ['Address proof of each director', 'Bank statement or utility bill, under 2 months old'],
+      ['Registered office address proof', 'Electricity, water or gas bill, under 2 months old'],
+      ['NOC from the property owner', 'If the office is rented or owned by someone else'],
+      ['Email ID & mobile of each director', 'Used for DSC and MCA verification'],
+      ['Two proposed company names', 'In order of preference'],
+      ['Shareholding & capital details', 'Who owns what percentage'],
+    ]},
+    { id:'llp', name:'LLP registration', icon:'i-users', docs:[
+      ['PAN & Aadhaar of all partners', 'Self-attested copies'],
+      ['Passport-size photo of each partner', 'Recent, clear background'],
+      ['Address proof of each partner', 'Bank statement or utility bill, under 2 months old'],
+      ['Registered office address proof', 'Utility bill, under 2 months old'],
+      ['NOC from the property owner', 'If the office is rented'],
+      ['Proposed LLP names', 'Two options in order of preference'],
+      ['Capital contribution & profit-sharing ratio', 'For the LLP agreement'],
+    ]},
+    { id:'itr', name:'Income tax return (salaried)', icon:'i-file', docs:[
+      ['PAN & Aadhaar', 'Must be linked to each other'],
+      ['Form 16', 'From each employer for the year'],
+      ['Form 26AS & AIS', 'We download these from the tax portal with you'],
+      ['Bank account details', 'Pre-validated account for your refund'],
+      ['Interest certificates', 'Savings account and fixed deposits'],
+      ['Investment & insurance proofs', 'For 80C and 80D (old regime only)'],
+      ['Rent receipts & landlord PAN', 'If claiming HRA under the old regime'],
+      ['Capital gains statements', 'If you sold shares, mutual funds or property'],
+      ['Home loan interest certificate', 'From your lender, if applicable'],
+    ]},
+    { id:'fssai', name:'FSSAI food licence', icon:'i-shield', docs:[
+      ['Photo ID of the food business operator', 'Aadhaar, PAN, voter ID or passport'],
+      ['Passport-size photograph', 'Of the operator'],
+      ['Proof of premises', 'Rent agreement, sale deed or utility bill'],
+      ['List of food products', 'Items you will make, sell or store'],
+      ['Business constitution proof', 'Partnership deed or incorporation certificate, if applicable'],
+      ['Food safety management plan', 'For State or Central licences (we help prepare it)'],
+    ]},
+    { id:'msme', name:'MSME (Udyam) registration', icon:'i-award', docs:[
+      ['Aadhaar of the owner, partner or director', 'With mobile linked for OTP'],
+      ['PAN of the business', 'Or the proprietor'],
+      ['GSTIN', 'If the business is GST-registered'],
+      ['Bank account details', 'Account number and IFSC'],
+      ['Business address & activity', 'We pick the right NIC code with you'],
+      ['Investment & turnover figures', 'From your latest ITR'],
+    ]},
+    { id:'tm', name:'Trademark registration', icon:'i-tag', docs:[
+      ['Brand name and/or logo', 'Logo as a clear JPG image'],
+      ['Applicant name, address & PAN', 'Person or business applying'],
+      ['Business registration proof', 'For companies, LLPs and firms'],
+      ['Udyam (MSME) certificate', 'Gets you the lower government fee'],
+      ['Proof of use', 'Invoices or ads, if you already use the brand'],
+      ['Signed authorisation (TM-48)', 'We prepare it for your signature'],
+    ]},
+  ];
+  let ckActive = CHECKLISTS[0];
+  const ckState = {};
+  $('ckServices').innerHTML = CHECKLISTS.map((c, i) => `<button type="button" class="ck-svc" data-id="${c.id}" aria-pressed="${i === 0}"><span class="svc-ico">${svg(c.icon)}</span><span>${c.name}<small>${c.docs.length} documents</small></span>${svg('i-chev')}</button>`).join('');
+  $('ckServices').addEventListener('click', ev => { const b = ev.target.closest('.ck-svc'); if (b) openChecklist(b.dataset.id); });
+  function openChecklist(id){
+    ckActive = CHECKLISTS.find(c => c.id === id) || CHECKLISTS[0];
+    $('ckServices').querySelectorAll('.ck-svc').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === ckActive.id));
+    const st = ckState[ckActive.id] || (ckState[ckActive.id] = ckActive.docs.map(() => false));
+    $('ckTitle').textContent = ckActive.name;
+    $('ckSub').textContent = 'Documents to keep ready before we start';
+    $('ckList').innerHTML = ckActive.docs.map(([t, s], i) => `<li style="--i:${i}"><label><input type="checkbox" data-i="${i}" ${st[i] ? 'checked' : ''}><span><b>${t}</b><small>${s}</small></span></label></li>`).join('');
+    updateCk();
+  }
+  function updateCk(){
+    const st = ckState[ckActive.id], done = st.filter(Boolean).length, total = st.length;
+    $('ckCount').textContent = `${done} of ${total} ready`;
+    $('ckBar').style.width = (done / total * 100) + '%';
+    const text = `Documents for ${ckActive.name} (AdviseBrain checklist):\n` + ckActive.docs.map(([t], i) => `${st[i] ? '✅' : '⬜'} ${t}`).join('\n') + '\n\nGet help: +91 92203 47573';
+    $('ckShare').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  }
+  $('ckList').addEventListener('change', ev => { const cb = ev.target.closest('input'); if (!cb) return; ckState[ckActive.id][+cb.dataset.i] = cb.checked; updateCk(); });
+  openChecklist('gst');
+
+  // =====================================================================
+  //  Hero search with instant suggestions
+  // =====================================================================
+  const SEARCH = [
+    ...CATS.flatMap(c => c.items.map(s => ({ t:s.t, sub:c.label + (s.p ? ` · from ₹${s.p}` : ''), type:'Service', icon:ICON[s.i], k:'', go:() => { select($('tab-' + c.id)); jump('#services'); } }))),
+    { t:'Income tax calculator', sub:'Compare old vs new regime for FY 2026-27', type:'Tool', icon:'i-calc', k:'itr tax slab regime salary', go:() => { openTool('tt-tax'); jump('#tools'); } },
+    { t:'GST calculator', sub:'Add or remove GST at 5%, 18% or 40%', type:'Tool', icon:'i-percent', k:'gst cgst sgst igst invoice', go:() => { openTool('tt-gst'); jump('#tools'); } },
+    { t:'Loan EMI calculator', sub:'Monthly EMI, interest and total cost', type:'Tool', icon:'i-bank', k:'loan emi home business personal interest', go:() => { openTool('tt-emi'); jump('#tools'); } },
+    { t:'HRA exemption calculator', sub:'Tax-free HRA under the old regime', type:'Tool', icon:'i-home', k:'hra rent house allowance', go:() => { openTool('tt-hra'); jump('#tools'); } },
+    { t:'Compliance calendar & due dates', sub:'GST, TDS, ITR, PF/ESI and ROC deadlines', type:'Tool', icon:'i-calendar', k:'due dates deadline calendar last date gstr tds advance tax', go:() => jump('#calendar') },
+    ...CHECKLISTS.map(c => ({ t:`Documents for ${c.name}`, sub:`${c.docs.length}-item checklist`, type:'Checklist', icon:'i-list', k:'documents required checklist papers', go:() => { openChecklist(c.id); jump('#checklist'); } })),
+    { t:'Private Limited Company vs LLP: which is better in 2026?', sub:'Guide · 6 min read', type:'Guide', icon:'i-file', k:'pvt ltd llp compare', go:() => jump('#resources') },
+    { t:'GST registration documents required in 2026', sub:'Guide · 5 min read', type:'Guide', icon:'i-file', k:'gst documents', go:() => jump('#resources') },
+    { t:'GST return filing charges in India (2026)', sub:'Guide · 4 min read', type:'Guide', icon:'i-file', k:'gst filing cost price', go:() => jump('#resources') },
+  ];
+  const q = $('q'), sug = $('suggest');
+  let hits = [], active = -1;
+  const escHtml = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function runSearch(){
+    const val = q.value.trim().toLowerCase();
+    const terms = val.split(/\s+/).filter(Boolean);
+    if (!terms.length){ closeSug(); return; }
+    hits = SEARCH.map(s => {
+      const hay = (s.t + ' ' + s.sub + ' ' + s.k + ' ' + s.type).toLowerCase();
+      if (!terms.every(t => hay.includes(t))) return null;
+      const score = (s.t.toLowerCase().startsWith(val) ? 3 : 0) + (s.t.toLowerCase().includes(val) ? 2 : 0) + (s.type === 'Service' ? .5 : 0);
+      return { s, score };
+    }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 7).map(x => x.s);
+    active = hits.length ? 0 : -1;
+    const re = new RegExp('(' + terms.map(escRe).join('|') + ')', 'ig');
+    sug.innerHTML = hits.length
+      ? hits.map((s, i) => `<div class="sg" role="option" id="sg-${i}" data-i="${i}" aria-selected="${i === active}"><span class="sg-ico">${svg(s.icon)}</span><span><b>${escHtml(s.t).replace(re, '<mark>$1</mark>')}</b><small>${escHtml(s.sub)}</small></span><span class="sg-type">${s.type}</span></div>`).join('')
+      : `<div class="sg-empty">No matches for “${escHtml(q.value.trim())}”. <a href="#contact" style="color:var(--brand-700);font-weight:600">Ask an expert instead →</a></div>`;
+    sug.hidden = false; q.setAttribute('aria-expanded', 'true');
+    q.setAttribute('aria-activedescendant', active >= 0 ? 'sg-' + active : '');
+  }
+  function closeSug(){ sug.hidden = true; q.setAttribute('aria-expanded', 'false'); active = -1; }
+  function choose(i){ const s = hits[i]; if (!s) return; closeSug(); q.blur(); s.go(); }
+  function move(d){
+    if (!hits.length) return;
+    active = (active + d + hits.length) % hits.length;
+    sug.querySelectorAll('.sg').forEach((el, i) => el.setAttribute('aria-selected', i === active));
+    q.setAttribute('aria-activedescendant', 'sg-' + active);
+    $('sg-' + active)?.scrollIntoView({ block:'nearest' });
+  }
+  q.addEventListener('input', runSearch);
+  q.addEventListener('focus', () => { if (q.value.trim()) runSearch(); });
+  q.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowDown'){ ev.preventDefault(); move(1); }
+    else if (ev.key === 'ArrowUp'){ ev.preventDefault(); move(-1); }
+    else if (ev.key === 'Enter'){ ev.preventDefault(); if (sug.hidden) runSearch(); else choose(Math.max(0, active)); }
+    else if (ev.key === 'Escape'){ closeSug(); }
+  });
+  sug.addEventListener('mousedown', ev => { const el = ev.target.closest('.sg'); if (el){ ev.preventDefault(); choose(+el.dataset.i); } });
+  $('qGo').addEventListener('click', () => { runSearch(); if (hits.length) choose(0); else q.focus(); });
+  document.querySelectorAll('.popular button').forEach(b => b.addEventListener('click', () => { q.value = b.dataset.q; q.focus(); runSearch(); }));
+  document.addEventListener('click', ev => { if (!ev.target.closest('#search')) closeSug(); });
+
+  // =====================================================================
+  //  Motion: hero words, live toast, marquee, scroll reveals, count-ups,
+  //  sliding tab ink, scrollspy and scroll progress
+  // =====================================================================
+  (function(){
+    const h1 = document.querySelector('.hero h1');
+    if (MOTION){
+      let i = 0;
+      const wrap = node => [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3){
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) frag.append(part);
+            else { const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = part; frag.append(s); }
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) wrap(n);
+      });
+      wrap(h1);
+    }
+    h1.classList.add('split');
+  })();
+
+  // Live activity toast in the hero (illustrative sample activity)
+  (function(){
+    if (!MOTION) return;
+    const body = $('toastBody'), toast = body.closest('.toast');
+    const MSGS = [
+      ['GST registration approved', 'GSTIN issued · just now'],
+      ['FSSAI licence issued', 'Sharma Foods · 2 min ago'],
+      ['ITR filed successfully', 'Acknowledgement received · 5 min ago'],
+      ['Trademark application filed', 'Application number received'],
+      ['GSTR-3B filed on time', 'November return · no late fee'],
+    ];
+    let k = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      body.classList.add('out');
+      setTimeout(() => {
+        k = (k + 1) % MSGS.length;
+        body.innerHTML = `<strong>${MSGS[k][0]}</strong><small>${MSGS[k][1]}</small>`;
+        body.classList.remove('out');
+        toast.classList.add('flip'); setTimeout(() => toast.classList.remove('flip'), 450);
+      }, 350);
+    }, 3800);
+  })();
+
+  // Seamless marquee: duplicate the portal list once
+  (function(){ const ul = $('portalList'); ul.insertAdjacentHTML('beforeend', ul.innerHTML.replace(/<li>/g, '<li aria-hidden="true">')); })();
+
+  // Scroll reveals + count-ups
+  if (MOTION && 'IntersectionObserver' in window){
+    const groups = [
+      ['.section-head', ''], ['.trust .stat', ''], ['.tabs', ''], ['#panel-start .svc', ''], ['.svc-more', ''],
+      ['.tool-panel .panel-card', 'reveal-left'], ['.tool-panel .result-card', 'reveal-right'],
+      ['.how-step', ''], ['.why-left', 'reveal-left'], ['.feat', 'reveal-scale'],
+      ['.band-grid > div:first-child', 'reveal-left'], ['.books', 'reveal-right'],
+      ['.cal-filters', ''], ['.cal-list', ''], ['.remind', 'reveal-right'],
+      ['.ck-services', 'reveal-left'], ['.ck-card', 'reveal-right'],
+      ['.tcard', ''], ['.post', ''], ['.faq details', ''],
+      ['.contact-grid > div:first-child', 'reveal-left'], ['form.quote', 'reveal-right'], ['.f-grid > div', ''],
+    ];
+    groups.forEach(([sel, cls]) => {
+      const seen = new Map();
+      document.querySelectorAll(sel).forEach(el => {
+        const n = seen.get(el.parentElement) || 0; seen.set(el.parentElement, n + 1);
+        el.classList.add('reveal'); if (cls) el.classList.add(cls);
+        el.style.setProperty('--d', Math.min(n, 6) * 90 + 'ms');
+      });
+    });
+    const fmtCount = c => c.hasAttribute('data-rupee') ? inr : v => Math.round(v) + (c.dataset.suffix || '');
+    const pending = new Set(document.querySelectorAll('.reveal, .how-grid'));
+    const show = el => {
+      if (!pending.has(el)) return;
+      pending.delete(el); io.unobserve(el); el.classList.add('in');
+      el.querySelectorAll('[data-count]').forEach(c => countUp(c, +c.dataset.count, fmtCount(c)));
+    };
+    // Trigger a little before the element enters the screen, so it animates in rather than popping
+    const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) show(en.target); }), { threshold: 0, rootMargin: '0px 0px 10% 0px' });
+    pending.forEach(el => io.observe(el));
+    // Backup trigger: if the observer is throttled (background tab, some webviews), reveal on scroll anyway
+    const sweep = () => {
+      if (!pending.size) return;
+      const lim = innerHeight * 1.1;
+      pending.forEach(el => { const r = el.getBoundingClientRect(); if (r.height && r.top < lim && r.bottom > 0) show(el); });
+    };
+    addEventListener('scroll', sweep, { passive: true });
+    sweep(); // elements already on screen at load animate with the page, not after a delay
+  }
+
+  // Sliding indicator behind the selected tab
+  const inkPlacers = [];
+  function inkify(list){
+    if (!list) return;
+    const ink = document.createElement('span'); ink.className = 'tab-ink'; ink.setAttribute('aria-hidden', 'true');
+    list.prepend(ink); list.classList.add('has-ink');
+    const place = () => { const t = list.querySelector('[aria-selected="true"]'); if (!t || !t.offsetWidth) return; ink.style.width = t.offsetWidth + 'px'; ink.style.transform = `translateX(${t.offsetLeft}px)`; };
+    new MutationObserver(place).observe(list, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+    inkPlacers.push(place); place();
+  }
+  window.placeInks = () => inkPlacers.forEach(f => f());
+  inkify($('tabs')); inkify($('toolTabs'));
+  addEventListener('resize', placeInks);
+  if (document.fonts) document.fonts.ready.then(placeInks);
+
+  // Scrollspy for the top menu + scroll progress bar
+  (function(){
+    const links = [...document.querySelectorAll('.nav-links a')];
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('active', a === byId.get(en.target.id)));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    byId.forEach((a, id) => { const s = $(id); if (s) spy.observe(s); });
+    const prog = $('scrollProg'), first = $('services');
+    const onProg = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      prog.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+      if (scrollY < first.offsetTop - innerHeight * .5) links.forEach(a => a.classList.remove('active'));
+    };
+    addEventListener('scroll', onProg, { passive: true }); onProg();
+  })();
+
+  // ---------- Review-only design-options panel ----------
+  const PALETTES = [
+    { id:'blue',     name:'Trust Blue',     mood:'Banking-grade trust',   c:['#1C3FAA','#14B885'], rec:true },
+    { id:'green',    name:'Growth Green',   mood:'Wealth & growth',       c:['#0F5132','#D4A72C'] },
+    { id:'indigo',   name:'Modern Indigo',  mood:'Tech startup',          c:['#4338CA','#22B8CF'] },
+    { id:'saffron',  name:'Saffron Navy',   mood:'Indian & confident',    c:['#1B2F5E','#F08A1C'] },
+    { id:'graphite', name:'Graphite Lime',  mood:'Minimal & premium',     c:['#18181B','#A3E635'] },
+    { id:'ocean',    name:'Ocean Coral',    mood:'Fresh & friendly',      c:['#0F766E','#FB7A5B'] },
+    { id:'purple',   name:'Royal Purple',   mood:'Bold & premium',        c:['#5B21B6','#F5B014'] },
+    { id:'burgundy', name:'Burgundy Gold',  mood:'Classic private bank',  c:['#7A1631','#C9A227'] },
+    { id:'sky',      name:'Sky & Sun',      mood:'Light & approachable',  c:['#0369A1','#FBBF24'] },
+    { id:'teal',     name:'Original Teal',  mood:'Your current brand',    c:['#152F31','#BB9466'] },
+  ];
+  const FONTS = [
+    { id:'jakarta', name:'Jakarta', full:'Plus Jakarta Sans', mood:'Current · friendly' },
+    { id:'inter',   name:'Inter',   full:'Inter',             mood:'Neutral · fintech standard' },
+    { id:'manrope', name:'Manrope', full:'Manrope',           mood:'Modern · geometric' },
+    { id:'dmsans',  name:'DM Sans', full:'DM Sans',           mood:'Clean · compact' },
+    { id:'poppins', name:'Poppins', full:'Poppins',           mood:'Round · approachable' },
+  ];
+  const root = document.documentElement;
+  const palGrid = document.getElementById('palGrid'), fontGrid = document.getElementById('fontGrid');
+  const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+  const state = { theme:'blue', font:'jakarta' };
+
+  palGrid.innerHTML = PALETTES.map(p => `<button type="button" class="opt" role="radio" data-id="${p.id}"><span class="sw" style="--sw1:${p.c[0]};--sw2:${p.c[1]}"></span><span><b>${p.name}${p.rec ? '<span class="rec">★ PICK</span>' : ''}</b><small>${p.mood}</small></span></button>`).join('');
+  fontGrid.innerHTML = FONTS.map(f => `<button type="button" class="opt fopt" role="radio" data-id="${f.id}"><b style="font-family:'${f.full}',sans-serif">${f.name} Aa</b><small>${f.mood}</small></button>`).join('');
+  document.getElementById('palCount').textContent = PALETTES.length + ' options';
+
+  function render(){
+    const p = PALETTES.find(x => x.id === state.theme) || PALETTES[0];
+    const f = FONTS.find(x => x.id === state.font) || FONTS[0];
+    root.dataset.palette = p.id; root.dataset.font = f.id;
+    palGrid.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-checked', b.dataset.id === p.id));
+    fontGrid.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-checked', b.dataset.id === f.id));
+    const sw = document.getElementById('studioSw'); sw.style.setProperty('--sw1', p.c[0]); sw.style.setProperty('--sw2', p.c[1]);
+    document.getElementById('studioName').textContent = p.name + ' · ' + f.name;
+    store.set('ab-theme', p.id); store.set('ab-font', f.id);
+    requestAnimationFrame(placeInks); if (document.fonts) document.fonts.ready.then(placeInks);
+  }
+  palGrid.addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) { state.theme = b.dataset.id; render(); } });
+  fontGrid.addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) { state.font = b.dataset.id; render(); } });
+  const step = d => { const i = PALETTES.findIndex(x => x.id === state.theme); state.theme = PALETTES[(i + d + PALETTES.length) % PALETTES.length].id; render(); };
+  document.getElementById('prevPal').addEventListener('click', () => step(-1));
+  document.getElementById('nextPal').addEventListener('click', () => step(1));
+
+  const toggle = document.getElementById('studioToggle'), panel = document.getElementById('studioPanel');
+  const setOpen = open => { panel.hidden = !open; toggle.setAttribute('aria-expanded', open); };
+  toggle.addEventListener('click', () => setOpen(panel.hidden));
+  document.addEventListener('click', e => { if (!panel.hidden && !e.target.closest('#studio')) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+
+  const qs = new URLSearchParams(location.search);
+  state.theme = qs.get('theme') || store.get('ab-theme') || 'blue';
+  state.font  = qs.get('font')  || store.get('ab-font')  || 'jakarta';
+  render();
+</script>
+</body>
+</html>
